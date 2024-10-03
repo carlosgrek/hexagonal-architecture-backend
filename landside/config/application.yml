@@ -1,0 +1,23 @@
+server:
+  port: ${PORT:8091}
+  servlet:
+    context-path: /landside
+
+
+spring:
+  sql:
+    init:
+      mode: always
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+      show-sql: true
+    defer-datasource-initialization: true
+  datasource:
+    url: "jdbc:mysql://localhost:13306/landside"
+    username: app_user
+    password: password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  config:
+    additional-location: ${SPRING_CONFIG_ADDITIONAL_LOCATION}

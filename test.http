@@ -1,0 +1,13 @@
+GET http://localhost:8091/landside/appointments
+
+### Create an Appointment
+POST http://localhost:8091/landside/appointment/create
+Content-Type: application/json
+
+{
+  "seller": "ACME Corp",
+  "licensePlate": "ABC1234",
+  "rawMaterial": "GYPSUM",
+  "startTime": "2024-10-15T09:00:00",
+  "endTime": "2024-10-15T10:00:00"
+}

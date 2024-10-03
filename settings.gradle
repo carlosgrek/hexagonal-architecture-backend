@@ -1,0 +1,6 @@
+rootProject.name = 'mineralsproject-main'
+
+include 'application'
+include 'common'
+include 'landside'
+include 'warehouse'
