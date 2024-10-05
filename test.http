@@ -11,3 +11,6 @@ Content-Type: application/json
   "startTime": "2024-10-15T09:00:00",
   "endTime": "2024-10-15T10:00:00"
 }
+
+### Check license plate at gate
+GET http://localhost:8091/landside/gate/open/ABC12345
