@@ -1,3 +1,9 @@
 plugins {
     id 'module-config'
 }
+
+dependencies {
+
+    implementation 'com.fasterxml.jackson.core:jackson-annotations'
+
+}
