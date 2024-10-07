@@ -2,9 +2,7 @@ package be.kdg.prog6.landside.adapters.out.db;
 
 import be.kdg.prog6.landside.domain.Appointment;
 import be.kdg.prog6.landside.domain.RawMaterial;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -24,8 +22,9 @@ public class AppointmentJpaEntity {
     @Id
     @JdbcTypeCode(Types.VARCHAR)
     private UUID uuid;
-    private String seller;
+    private UUID sellerId;
     private String licensePlate;
+    @Enumerated(EnumType.STRING)
     private RawMaterial rawMaterial;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
@@ -40,18 +39,18 @@ public class AppointmentJpaEntity {
 
     public AppointmentJpaEntity(Appointment appointment) {
         this.uuid = appointment.getUuid().uuid();
+        this.sellerId = appointment.getSellerId();
         this.licensePlate = appointment.getLicensePlate();
         this.rawMaterial = appointment.getRawMaterial();
         this.startTime = appointment.getStartTime();
         this.endTime = appointment.getEndTime();
-        this.seller = appointment.getSeller();
     }
 
     @Override
     public String toString() {
         return "AppointmentJpaEntity{" +
                 "uuid=" + uuid +
-                ", seller='" + seller + '\'' +
+                ", sellerId='" + sellerId + '\'' +
                 ", licensePlate='" + licensePlate + '\'' +
                 ", rawMaterial=" + rawMaterial +
                 ", startTime=" + startTime +

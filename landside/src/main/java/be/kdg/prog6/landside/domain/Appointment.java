@@ -15,7 +15,7 @@ public class Appointment {
 
     public record AppointmentUUID(UUID uuid) {}
     private AppointmentUUID uuid;
-    private String seller;
+    private UUID sellerId;
     private String licensePlate;
     private RawMaterial rawMaterial;
     private LocalDateTime startTime;
@@ -27,7 +27,7 @@ public class Appointment {
 
     public Appointment(CreateAppointmentCommand createAppointmentCommand) {
         this.uuid = new AppointmentUUID(UUID.randomUUID());
-        this.seller = createAppointmentCommand.seller();
+        this.sellerId = createAppointmentCommand.seller().sellerId();
         this.licensePlate = createAppointmentCommand.licensePlate();
         this.rawMaterial = createAppointmentCommand.rawMaterial();
         this.startTime = createAppointmentCommand.startTime();
@@ -36,27 +36,27 @@ public class Appointment {
 
     public Appointment(AppointmentJpaEntity appointmentJpaEntity) {
         this.uuid = new AppointmentUUID(UUID.randomUUID());
-        this.seller = appointmentJpaEntity.getSeller();
+        this.sellerId = appointmentJpaEntity.getSellerId();
         this.licensePlate = appointmentJpaEntity.getLicensePlate();
         this.rawMaterial = appointmentJpaEntity.getRawMaterial();
         this.startTime = appointmentJpaEntity.getStartTime();
         this.endTime = appointmentJpaEntity.getEndTime();
     }
-
-    public Appointment(AppointmentUUID uuid, String seller, String licensePlate, RawMaterial rawMaterial, LocalDateTime startTime, LocalDateTime endTime) {
-        this.uuid = uuid;
-        this.seller = seller;
-        this.licensePlate = licensePlate;
-        this.rawMaterial = rawMaterial;
-        this.startTime = startTime;
-        this.endTime = endTime;
-    }
+//
+//    public Appointment(AppointmentUUID uuid, String sellerId, String licensePlate, RawMaterial rawMaterial, LocalDateTime startTime, LocalDateTime endTime) {
+//        this.uuid = uuid;
+//        this.sellerId = sellerId;
+//        this.licensePlate = licensePlate;
+//        this.rawMaterial = rawMaterial;
+//        this.startTime = startTime;
+//        this.endTime = endTime;
+//    }
 
     @Override
     public String toString() {
         return "Appointment{" +
                 "uuid=" + uuid +
-                ", seller=" + seller +
+                ", sellerId=" + sellerId +
                 ", licensePlate='" + licensePlate + '\'' +
                 ", rawMaterial=" + rawMaterial +
                 ", startTime=" + startTime +

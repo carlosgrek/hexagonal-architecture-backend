@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 public class AppointmentController {
@@ -43,7 +44,7 @@ public class AppointmentController {
         var appointment = createAppointmentUseCase.createAppointment(createAppointmentCommand);
         LOGGER.info(
                 "Created appointment {} for {} truck with license plate {} for the time slot from {} to {}.",
-                appointment.getUuid(),appointment.getSeller(), appointment.getLicensePlate(), appointment.getStartTime(), appointment.getEndTime()
+                appointment.getUuid(),appointment.getSellerId(), appointment.getLicensePlate(), appointment.getStartTime(), appointment.getEndTime()
         );
 
         return ResponseEntity.ok(new AppointmentDTO(appointment));
@@ -51,7 +52,7 @@ public class AppointmentController {
 
     public record AppointmentDTO (
             String uuid,
-            String seller,
+            UUID sellerId,
             String licensePlate,
             RawMaterial rawMaterial,
             LocalDateTime startTime,
@@ -60,7 +61,7 @@ public class AppointmentController {
         public AppointmentDTO(Appointment appointment) {
             this(
                     appointment.getUuid().uuid().toString(),
-                    appointment.getSeller(),
+                    appointment.getSellerId(),
                     appointment.getLicensePlate(),
                     appointment.getRawMaterial(),
                     appointment.getStartTime(),
