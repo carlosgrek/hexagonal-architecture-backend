@@ -8,8 +8,14 @@ import lombok.Setter;
 public class Truck {
 
     private String licensePlate;
+    private double tareWeight;
 
-    public Truck(String licensePlate) {
+    public Truck(String licensePlate, double tareWeight) {
         this.licensePlate = licensePlate;
+        this.tareWeight = tareWeight;
+    }
+
+    public double calculateNetWeight(double grossWeight) {
+        return grossWeight - this.tareWeight;
     }
 }

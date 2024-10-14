@@ -4,6 +4,7 @@ import be.kdg.prog6.landside.domain.Appointment;
 import be.kdg.prog6.landside.ports.in.CreateAppointmentCommand;
 import be.kdg.prog6.landside.ports.in.CreateAppointmentUseCase;
 import be.kdg.prog6.landside.ports.out.AppointmentCreatedPort;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,6 +18,7 @@ public class DefaultCreateAppointmentUseCase implements CreateAppointmentUseCase
         this.appointmentCreatedPorts = appointmentCreatedPorts;
     }
 
+    @Transactional
     @Override
     public Appointment createAppointment(CreateAppointmentCommand createAppointmentCommand) {
         Appointment appointment = new Appointment(createAppointmentCommand);

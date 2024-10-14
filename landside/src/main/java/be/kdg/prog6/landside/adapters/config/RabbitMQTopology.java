@@ -13,7 +13,6 @@ public class RabbitMQTopology {
     public static final String APPOINTMENT_EVENTS_FAN_OUT = "appointment-events";
     public static final String APPOINTMENT_EVENTS_QUEUE = "appointment-queue";
 
-
     @Bean
     FanoutExchange appointmentEventsExchange() {
         return new FanoutExchange(APPOINTMENT_EVENTS_FAN_OUT);

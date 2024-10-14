@@ -27,11 +27,11 @@ public class Appointment {
 
     public Appointment(CreateAppointmentCommand createAppointmentCommand) {
         this.uuid = new AppointmentUUID(UUID.randomUUID());
-        this.sellerId = createAppointmentCommand.seller().sellerId();
+        this.sellerId = createAppointmentCommand.sellerId();
         this.licensePlate = createAppointmentCommand.licensePlate();
         this.rawMaterial = createAppointmentCommand.rawMaterial();
         this.startTime = createAppointmentCommand.startTime();
-        this.endTime = createAppointmentCommand.endTime();
+        this.endTime = this.startTime.plusHours(1);
     }
 
     public Appointment(AppointmentJpaEntity appointmentJpaEntity) {
@@ -40,17 +40,8 @@ public class Appointment {
         this.licensePlate = appointmentJpaEntity.getLicensePlate();
         this.rawMaterial = appointmentJpaEntity.getRawMaterial();
         this.startTime = appointmentJpaEntity.getStartTime();
-        this.endTime = appointmentJpaEntity.getEndTime();
+        this.endTime = this.startTime.plusHours(1);
     }
-//
-//    public Appointment(AppointmentUUID uuid, String sellerId, String licensePlate, RawMaterial rawMaterial, LocalDateTime startTime, LocalDateTime endTime) {
-//        this.uuid = uuid;
-//        this.sellerId = sellerId;
-//        this.licensePlate = licensePlate;
-//        this.rawMaterial = rawMaterial;
-//        this.startTime = startTime;
-//        this.endTime = endTime;
-//    }
 
     @Override
     public String toString() {

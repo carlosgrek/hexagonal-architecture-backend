@@ -1,14 +1,13 @@
 package be.kdg.prog6.landside.ports.in;
 
 import be.kdg.prog6.landside.domain.RawMaterial;
-import be.kdg.prog6.landside.domain.Seller;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public record CreateAppointmentCommand(
         String licensePlate,
-        Seller seller,
+        UUID sellerId,
         RawMaterial rawMaterial,
-        LocalDateTime startTime,
-        LocalDateTime endTime) {
+        LocalDateTime startTime) {
 }
