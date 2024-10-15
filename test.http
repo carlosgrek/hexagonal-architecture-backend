@@ -6,10 +6,10 @@ Content-Type: application/json
 
 {
   "sellerId": "a1f5b22c-7e55-4d2e-8a92-1b0e6b8b3bba",
-  "licensePlate": "ABC123455",
+  "licensePlate": "ABCD1234",
   "rawMaterial": "GYPSUM",
-  "startTime": "2024-10-14T21:00:00"
+  "startTime": "2024-10-15T12:00:00"
 }
 
 ### Check license plate at gate
-GET http://localhost:8091/landside/appointments/check-license-plate/ABC123455
+GET http://localhost:8091/landside/appointments/check-license-plate/ABCD1234

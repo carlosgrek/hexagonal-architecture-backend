@@ -1,0 +1,11 @@
+package be.kdg.prog6.landside.ports.in;
+
+import java.time.LocalDateTime;
+
+public record CreateWeighBridgeTicketCommand(
+        String licensePlate,
+        double grossWeight,
+        double tareWeight,
+        double netWeight,
+        LocalDateTime timestamp) {
+}

@@ -1,7 +1,7 @@
 package be.kdg.prog6.landside.domain;
 
 import be.kdg.prog6.landside.adapters.in.web.AppointmentController;
-import be.kdg.prog6.landside.adapters.out.db.AppointmentJpaEntity;
+import be.kdg.prog6.landside.adapters.out.db.appointment.AppointmentJpaEntity;
 import be.kdg.prog6.landside.ports.in.CreateAppointmentCommand;
 import lombok.Getter;
 import lombok.Setter;

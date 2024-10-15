@@ -30,6 +30,5 @@ public class DefaultCreateAppointmentUseCase implements CreateAppointmentUseCase
         return appointment;
 
         // TODO: Validate storage availability logic
-        // TODO: If valid, create and save the appointment
     }
 }

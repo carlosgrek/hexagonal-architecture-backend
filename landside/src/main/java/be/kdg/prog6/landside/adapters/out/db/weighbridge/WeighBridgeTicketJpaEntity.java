@@ -1,0 +1,56 @@
+package be.kdg.prog6.landside.adapters.out.db.weighbridge;
+
+import be.kdg.prog6.landside.domain.WeighBridgeTicket;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.hibernate.annotations.JdbcTypeCode;
+
+import java.sql.Types;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Getter
+@Setter
+@NoArgsConstructor
+@Table(catalog = "landside", name = "weighbridgeticket")
+public class WeighBridgeTicketJpaEntity {
+
+    @Id
+    @JdbcTypeCode(Types.VARCHAR)
+    private UUID uuid;
+    private String licensePlate;
+    private double grossWeight;
+    private double tareWeight;
+    private double netWeight;
+    private LocalDateTime timestamp;
+
+    public WeighBridgeTicketJpaEntity(WeighBridgeTicket.WeighbridgeTicketUUID uuid) {this.uuid = uuid.uuid();}
+
+    public WeighBridgeTicket toWeighbridgeTicket() {return new WeighBridgeTicket(this);}
+
+    public WeighBridgeTicketJpaEntity(WeighBridgeTicket weighbridgeTicket) {
+        this.uuid = weighbridgeTicket.getUuid().uuid();
+        this.licensePlate = weighbridgeTicket.getLicensePlate();
+        this.grossWeight = weighbridgeTicket.getGrossWeight();
+        this.tareWeight = weighbridgeTicket.getTareWeight();
+        this.netWeight = weighbridgeTicket.getNetWeight();
+        this.timestamp = weighbridgeTicket.getTimestamp();
+    }
+
+    @Override
+    public String toString() {
+        return "WeighBridgeTicketJpaEntity{" +
+                "uuid=" + uuid +
+                ", licensePlate='" + licensePlate + '\'' +
+                ", grossWeight=" + grossWeight +
+                ", tareWeight=" + tareWeight +
+                ", netWeight=" + netWeight +
+                ", timestamp=" + timestamp +
+                '}';
+    }
+}

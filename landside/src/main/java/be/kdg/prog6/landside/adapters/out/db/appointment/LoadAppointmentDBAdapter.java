@@ -1,4 +1,4 @@
-package be.kdg.prog6.landside.adapters.out.db;
+package be.kdg.prog6.landside.adapters.out.db.appointment;
 
 import be.kdg.prog6.landside.domain.Appointment;
 import be.kdg.prog6.landside.ports.out.AppointmentLoadPort;
