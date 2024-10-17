@@ -18,7 +18,8 @@ public class WeighBridgeTicket {
     private double grossWeight;
     private double tareWeight;
     private double netWeight;
-    private LocalDateTime timestamp;
+    private LocalDateTime entryTimestamp;
+    private LocalDateTime leaveTimestamp;
 
     public WeighBridgeTicketJpaEntity toJpaEntity() {return new WeighBridgeTicketJpaEntity(this);}
 
@@ -28,7 +29,8 @@ public class WeighBridgeTicket {
         this.grossWeight = createWeighBridgeTicketCommand.grossWeight();
         this.tareWeight = createWeighBridgeTicketCommand.tareWeight();
         this.netWeight = this.grossWeight - this.tareWeight;
-        this.timestamp = createWeighBridgeTicketCommand.timestamp();
+        this.entryTimestamp = LocalDateTime.now();
+        this.leaveTimestamp = null;
     }
 
     public WeighBridgeTicket(WeighBridgeTicketJpaEntity weighBridgeTicketJpaEntity) {
@@ -37,17 +39,20 @@ public class WeighBridgeTicket {
         this.grossWeight = weighBridgeTicketJpaEntity.getGrossWeight();
         this.tareWeight = weighBridgeTicketJpaEntity.getTareWeight();
         this.netWeight = this.grossWeight - this.tareWeight;
-        this.timestamp = weighBridgeTicketJpaEntity.getTimestamp();
+        this.entryTimestamp = weighBridgeTicketJpaEntity.getEntryTimestamp();
+        this.leaveTimestamp = weighBridgeTicketJpaEntity.getLeaveTimestamp();
     }
 
     @Override
     public String toString() {
-        return "WeighbridgeTicket{" +
-                "licensePlate='" + licensePlate + '\'' +
+        return "WeighBridgeTicket{" +
+                "uuid=" + uuid +
+                ", licensePlate='" + licensePlate + '\'' +
                 ", grossWeight=" + grossWeight +
                 ", tareWeight=" + tareWeight +
                 ", netWeight=" + netWeight +
-                ", timestamp=" + timestamp +
+                ", entryTimestamp=" + entryTimestamp +
+                ", leaveTimestamp=" + leaveTimestamp +
                 '}';
     }
 }

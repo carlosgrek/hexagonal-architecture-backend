@@ -7,11 +7,11 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public class LoadWeighBridgeTicketTicketDBAdapter implements WeighBridgeTicketLoadPort {
+public class WeighBridgeTicketLoadDBAdapter implements WeighBridgeTicketLoadPort {
 
     private final WeighBridgeTicketRepository weighBridgeTicketRepository;
 
-    public LoadWeighBridgeTicketTicketDBAdapter(WeighBridgeTicketRepository weighBridgeTicketRepository) {
+    public WeighBridgeTicketLoadDBAdapter(WeighBridgeTicketRepository weighBridgeTicketRepository) {
         this.weighBridgeTicketRepository = weighBridgeTicketRepository;
     }
 

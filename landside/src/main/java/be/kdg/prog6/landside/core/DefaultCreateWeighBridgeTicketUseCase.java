@@ -10,11 +10,11 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class DefaultCreateCreateWeighBridgeTicketTicketUseCase implements CreateWeighBridgeTicketUseCase {
+public class DefaultCreateWeighBridgeTicketUseCase implements CreateWeighBridgeTicketUseCase {
 
     private final List<WeighBridgeTicketCreatedPort> weighBridgeTicketCreatedPorts;
 
-    public DefaultCreateCreateWeighBridgeTicketTicketUseCase(List<WeighBridgeTicketCreatedPort> weighBridgeTicketCreatedPorts) {
+    public DefaultCreateWeighBridgeTicketUseCase(List<WeighBridgeTicketCreatedPort> weighBridgeTicketCreatedPorts) {
         this.weighBridgeTicketCreatedPorts = weighBridgeTicketCreatedPorts;
     }
 

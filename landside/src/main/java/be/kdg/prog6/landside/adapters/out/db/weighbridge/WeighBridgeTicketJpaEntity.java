@@ -17,7 +17,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
-@Table(catalog = "landside", name = "weighbridgeticket")
+@Table(catalog = "landside", name = "weighbridgetickets")
 public class WeighBridgeTicketJpaEntity {
 
     @Id
@@ -27,7 +27,8 @@ public class WeighBridgeTicketJpaEntity {
     private double grossWeight;
     private double tareWeight;
     private double netWeight;
-    private LocalDateTime timestamp;
+    private LocalDateTime entryTimestamp;
+    private LocalDateTime leaveTimestamp;
 
     public WeighBridgeTicketJpaEntity(WeighBridgeTicket.WeighbridgeTicketUUID uuid) {this.uuid = uuid.uuid();}
 
@@ -39,7 +40,8 @@ public class WeighBridgeTicketJpaEntity {
         this.grossWeight = weighbridgeTicket.getGrossWeight();
         this.tareWeight = weighbridgeTicket.getTareWeight();
         this.netWeight = weighbridgeTicket.getNetWeight();
-        this.timestamp = weighbridgeTicket.getTimestamp();
+        this.entryTimestamp = weighbridgeTicket.getEntryTimestamp();
+        this.leaveTimestamp = weighbridgeTicket.getLeaveTimestamp();
     }
 
     @Override
@@ -50,7 +52,8 @@ public class WeighBridgeTicketJpaEntity {
                 ", grossWeight=" + grossWeight +
                 ", tareWeight=" + tareWeight +
                 ", netWeight=" + netWeight +
-                ", timestamp=" + timestamp +
+                ", entryTimestamp=" + entryTimestamp +
+                ", leaveTimestamp=" + leaveTimestamp +
                 '}';
     }
 }

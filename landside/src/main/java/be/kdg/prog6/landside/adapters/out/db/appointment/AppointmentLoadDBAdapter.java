@@ -9,12 +9,12 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public class LoadAppointmentDBAdapter implements AppointmentLoadPort {
+public class AppointmentLoadDBAdapter implements AppointmentLoadPort {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(LoadAppointmentDBAdapter.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(AppointmentLoadDBAdapter.class);
     private final AppointmentRepository appointmentRepository;
 
-    public LoadAppointmentDBAdapter(AppointmentRepository appointmentRepository) {
+    public AppointmentLoadDBAdapter(AppointmentRepository appointmentRepository) {
         this.appointmentRepository = appointmentRepository;
     }
 

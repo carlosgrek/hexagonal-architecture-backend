@@ -1,4 +1,15 @@
-GET http://localhost:8091/landside/appointments
+### Create a Truck
+POST http://localhost:8091/landside/trucks
+Content-Type: application/json
+
+{
+  "licensePlate": "ABCD1234",
+  "grossWeight": 25000.0,
+  "tareWeight": 10000.0
+}
+
+### Get all Trucks
+GET http://localhost:8091/landside/trucks
 
 ### Create an Appointment
 POST http://localhost:8091/landside/appointments
@@ -8,8 +19,14 @@ Content-Type: application/json
   "sellerId": "a1f5b22c-7e55-4d2e-8a92-1b0e6b8b3bba",
   "licensePlate": "ABCD1234",
   "rawMaterial": "GYPSUM",
-  "startTime": "2024-10-15T12:00:00"
+  "startTime": "2024-10-17T12:00:00"
 }
 
-### Check license plate at gate
+### Check all Appointments
+GET http://localhost:8091/landside/appointments
+
+### Check Truck license plate at Gate
 GET http://localhost:8091/landside/appointments/check-license-plate/ABCD1234
+
+### Create WeighBridgeTicket
+POST http://localhost:8091/landside/weighbridge/weighbridgeticket/ABCD1234
