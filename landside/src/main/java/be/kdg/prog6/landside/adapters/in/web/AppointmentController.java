@@ -71,7 +71,8 @@ public class AppointmentController {
             UUID sellerId,
             String licensePlate,
             RawMaterial rawMaterial,
-            LocalDateTime startTime
+            LocalDateTime startTime,
+            LocalDateTime endTime
             ) {
         public AppointmentDTO(Appointment appointment) {
             this(
@@ -79,7 +80,8 @@ public class AppointmentController {
                     appointment.getSellerId(),
                     appointment.getLicensePlate(),
                     appointment.getRawMaterial(),
-                    appointment.getStartTime()
+                    appointment.getStartTime(),
+                    appointment.getEndTime()
             );
         }
     }

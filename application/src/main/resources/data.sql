@@ -1,4 +1,4 @@
-INSERT INTO appointments (uuid, seller_id, license_plate, raw_material, start_time, end_time)
+INSERT INTO landside.appointments (uuid, seller_id, license_plate, raw_material, start_time, end_time)
 VALUES
     ('d0eafec4-809f-40b5-9462-3640e7268991', UNHEX(REPLACE('a1f5b22c-7e55-4d2e-8a92-1b0e6b8b3bba', '-', '')), 'AB123CD', 'CEMENT', '2024-10-02 08:00:00', '2024-10-02 09:00:00'),
     ('5e7045cb-8f10-4e38-b73f-bd351495f1ad', UNHEX(REPLACE('b2d4f23d-3e67-4b8d-9bca-2c4e7a8d7ebb', '-', '')), 'BC456EF', 'GYPSUM', '2024-10-02 09:00:00', '2024-10-02 10:00:00'),
@@ -7,7 +7,7 @@ VALUES
     ('e50b6982-62d9-414a-bfa7-31b1a17f48d8', UNHEX(REPLACE('e1f8b6e5-4a1d-4e3b-a2ef-5a1d2f7e7bbb', '-', '')), 'EF654LM', 'SLAG', '2024-10-02 14:00:00', '2024-10-02 15:00:00');
 
 
-INSERT INTO trucks (license_plate, gross_weight, tare_weight, net_weight)
+INSERT INTO landside.trucks (license_plate, gross_weight, tare_weight, net_weight)
 VALUES
     ('AB123CD', 25000, 7000, 18000),
     ('BC456EF', 15000, 6000, 9000),
