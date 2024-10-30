@@ -1,7 +1,7 @@
 package be.kdg.prog6.landside.domain;
 
 import be.kdg.prog6.landside.adapters.out.db.weighbridge.WeighBridgeTicketJpaEntity;
-import be.kdg.prog6.landside.ports.in.CreateEntryWeighBridgeTicketCommand;
+import be.kdg.prog6.landside.ports.in.CreateWeighBridgeTicketCommand;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -28,17 +28,17 @@ public class WeighBridgeTicket {
 
     public WeighBridgeTicketJpaEntity toJpaEntity() {return new WeighBridgeTicketJpaEntity(this);}
 
-    public WeighBridgeTicket(CreateEntryWeighBridgeTicketCommand createEntryWeighBridgeTicketCommand) {
+    public WeighBridgeTicket(CreateWeighBridgeTicketCommand createWeighBridgeTicketCommand) {
         this.uuid = new WeighbridgeTicketUUID(UUID.randomUUID());
-        this.licensePlate = createEntryWeighBridgeTicketCommand.licensePlate();
-        this.grossWeight = createEntryWeighBridgeTicketCommand.grossWeight();
-        this.tareWeight = createEntryWeighBridgeTicketCommand.tareWeight();
-        this.netWeight = createEntryWeighBridgeTicketCommand.netWeight();
-        this.entryWeightTime = createEntryWeighBridgeTicketCommand.entryWeightTime();
-        this.exitGrossWeight = createEntryWeighBridgeTicketCommand.exitGrossWeight();
-        this.exitTareWeight = createEntryWeighBridgeTicketCommand.exitTareWeight();
-        this.exitNetWeight = createEntryWeighBridgeTicketCommand.exitNetWeight();
-        this.exitWeightTime = createEntryWeighBridgeTicketCommand.exitWeightTime();
+        this.licensePlate = createWeighBridgeTicketCommand.licensePlate();
+        this.grossWeight = createWeighBridgeTicketCommand.grossWeight();
+        this.tareWeight = createWeighBridgeTicketCommand.tareWeight();
+        this.netWeight = createWeighBridgeTicketCommand.netWeight();
+        this.entryWeightTime = createWeighBridgeTicketCommand.entryWeightTime();
+        this.exitGrossWeight = createWeighBridgeTicketCommand.exitGrossWeight();
+        this.exitTareWeight = createWeighBridgeTicketCommand.exitTareWeight();
+        this.exitNetWeight = createWeighBridgeTicketCommand.exitNetWeight();
+        this.exitWeightTime = createWeighBridgeTicketCommand.exitWeightTime();
     }
 
 

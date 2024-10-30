@@ -3,9 +3,8 @@ package be.kdg.prog6.landside.adapters.in.web;
 import be.kdg.prog6.landside.core.DefaultCreateWeighBridgeTicketUseCase;
 import be.kdg.prog6.landside.domain.Truck;
 import be.kdg.prog6.landside.domain.WeighBridgeTicket;
-import be.kdg.prog6.landside.ports.in.CreateEntryWeighBridgeTicketCommand;
+import be.kdg.prog6.landside.ports.in.CreateWeighBridgeTicketCommand;
 import be.kdg.prog6.landside.ports.in.CreateWeighBridgeTicketUseCase;
-import be.kdg.prog6.landside.ports.in.UpdateExitWeighBridgeTicketCommand;
 import be.kdg.prog6.landside.ports.out.TruckLoadPort;
 import be.kdg.prog6.landside.ports.out.WeighBridgeTicketLoadPort;
 import org.slf4j.Logger;
@@ -48,7 +47,7 @@ public class WeighBridgeController {
         double entryTareWeight = truck.getTareWeight();
         double entryNetWeight = truck.calculateNetWeight(entryGrossWeight);
 
-        var weighBridgeTicketCommand = new CreateEntryWeighBridgeTicketCommand(
+        var weighBridgeTicketCommand = new CreateWeighBridgeTicketCommand(
                 licensePlate,
                 entryGrossWeight,
                 entryTareWeight,
@@ -72,7 +71,7 @@ public class WeighBridgeController {
         return ResponseEntity.ok(weighBridgeTicket);
     }
 
-    @PutMapping("/weighbridgeticket/{licensePlate}/exit")
+    @PatchMapping("/weighbridgeticket/{licensePlate}/exit")
     public ResponseEntity<WeighBridgeTicket> updateWeighBridgeTicketOnExit(
             @PathVariable String licensePlate) {
 
