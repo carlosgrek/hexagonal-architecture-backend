@@ -12,8 +12,8 @@ import java.util.Objects;
 @Setter
 public class Truck {
 
-    public record LicensePlate(String value) {}
-    private LicensePlate licensePlate;
+    private String licensePlate;
+    private Seller.SellerUUID sellerUUID;
     private double grossWeight;
     private double tareWeight;
     private double netWeight;
@@ -23,14 +23,16 @@ public class Truck {
     public TruckJpaEntity toJpaEntity() {return new TruckJpaEntity(this);}
 
     public Truck (CreateTruckCommand createTruckCommand) {
-        this.licensePlate = new LicensePlate(createTruckCommand.licensePlate());
+        this.licensePlate = createTruckCommand.licensePlate();
+        this.sellerUUID = createTruckCommand.selleruuid();
         this.grossWeight = Math.max(0, createTruckCommand.grossWeight());
         this.tareWeight = Math.max(0, createTruckCommand.tareWeight());
         this.netWeight = Math.max(0, calculateNetWeight(this.grossWeight));
     }
 
     public Truck (TruckJpaEntity truckJpaEntity) {
-        this.licensePlate = new LicensePlate(truckJpaEntity.getLicensePlate());
+        this.sellerUUID = new Seller.SellerUUID(truckJpaEntity.getSellerUUID());
+        this.licensePlate = truckJpaEntity.getLicensePlate();
         this.grossWeight = truckJpaEntity.getGrossWeight();
         this.tareWeight = truckJpaEntity.getTareWeight();
         this.netWeight = truckJpaEntity.getNetWeight();
@@ -38,6 +40,10 @@ public class Truck {
 
     public double calculateNetWeight(double grossWeight) {
         return grossWeight - this.tareWeight;
+    }
+
+    public void updateGrossWeight(double deliveredNetWeight) {
+        this.grossWeight = Math.max(0, this.grossWeight - deliveredNetWeight);
     }
 
     @Override

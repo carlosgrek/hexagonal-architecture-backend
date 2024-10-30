@@ -1,7 +1,7 @@
 package be.kdg.prog6.landside.core;
 
 import be.kdg.prog6.landside.domain.WeighBridgeTicket;
-import be.kdg.prog6.landside.ports.in.CreateWeighBridgeTicketCommand;
+import be.kdg.prog6.landside.ports.in.CreateEntryWeighBridgeTicketCommand;
 import be.kdg.prog6.landside.ports.in.CreateWeighBridgeTicketUseCase;
 import be.kdg.prog6.landside.ports.out.WeighBridgeTicketCreatedPort;
 import jakarta.transaction.Transactional;
@@ -20,8 +20,8 @@ public class DefaultCreateWeighBridgeTicketUseCase implements CreateWeighBridgeT
 
     @Transactional
     @Override
-    public WeighBridgeTicket createWeighBridgeTicket(CreateWeighBridgeTicketCommand createWeighBridgeTicketCommand) {
-        WeighBridgeTicket weighBridgeTicket = new WeighBridgeTicket(createWeighBridgeTicketCommand);
+    public WeighBridgeTicket createWeighBridgeTicket(CreateEntryWeighBridgeTicketCommand createEntryWeighBridgeTicketCommand) {
+        WeighBridgeTicket weighBridgeTicket = new WeighBridgeTicket(createEntryWeighBridgeTicketCommand);
 
         this.weighBridgeTicketCreatedPorts.forEach(port -> {
             port.weighBridgeCreated(weighBridgeTicket);

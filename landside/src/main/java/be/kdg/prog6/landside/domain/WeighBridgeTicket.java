@@ -1,7 +1,7 @@
 package be.kdg.prog6.landside.domain;
 
 import be.kdg.prog6.landside.adapters.out.db.weighbridge.WeighBridgeTicketJpaEntity;
-import be.kdg.prog6.landside.ports.in.CreateWeighBridgeTicketCommand;
+import be.kdg.prog6.landside.ports.in.CreateEntryWeighBridgeTicketCommand;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -13,25 +13,34 @@ import java.util.UUID;
 public class WeighBridgeTicket {
 
     public record WeighbridgeTicketUUID(UUID uuid) {}
+
     private WeighbridgeTicketUUID uuid;
     private String licensePlate;
     private double grossWeight;
     private double tareWeight;
     private double netWeight;
-    private LocalDateTime entryTimestamp;
-    private LocalDateTime leaveTimestamp;
+    private LocalDateTime entryWeightTime;
+    private double exitGrossWeight;
+    private double exitTareWeight;
+    private double exitNetWeight;
+    private LocalDateTime exitWeightTime;
+
 
     public WeighBridgeTicketJpaEntity toJpaEntity() {return new WeighBridgeTicketJpaEntity(this);}
 
-    public WeighBridgeTicket(CreateWeighBridgeTicketCommand createWeighBridgeTicketCommand) {
+    public WeighBridgeTicket(CreateEntryWeighBridgeTicketCommand createEntryWeighBridgeTicketCommand) {
         this.uuid = new WeighbridgeTicketUUID(UUID.randomUUID());
-        this.licensePlate = createWeighBridgeTicketCommand.licensePlate();
-        this.grossWeight = createWeighBridgeTicketCommand.grossWeight();
-        this.tareWeight = createWeighBridgeTicketCommand.tareWeight();
-        this.netWeight = this.grossWeight - this.tareWeight;
-        this.entryTimestamp = LocalDateTime.now();
-        this.leaveTimestamp = null;
+        this.licensePlate = createEntryWeighBridgeTicketCommand.licensePlate();
+        this.grossWeight = createEntryWeighBridgeTicketCommand.grossWeight();
+        this.tareWeight = createEntryWeighBridgeTicketCommand.tareWeight();
+        this.netWeight = createEntryWeighBridgeTicketCommand.netWeight();
+        this.entryWeightTime = createEntryWeighBridgeTicketCommand.entryWeightTime();
+        this.exitGrossWeight = createEntryWeighBridgeTicketCommand.exitGrossWeight();
+        this.exitTareWeight = createEntryWeighBridgeTicketCommand.exitTareWeight();
+        this.exitNetWeight = createEntryWeighBridgeTicketCommand.exitNetWeight();
+        this.exitWeightTime = createEntryWeighBridgeTicketCommand.exitWeightTime();
     }
+
 
     public WeighBridgeTicket(WeighBridgeTicketJpaEntity weighBridgeTicketJpaEntity) {
         this.uuid = new WeighbridgeTicketUUID(UUID.randomUUID());
@@ -39,8 +48,15 @@ public class WeighBridgeTicket {
         this.grossWeight = weighBridgeTicketJpaEntity.getGrossWeight();
         this.tareWeight = weighBridgeTicketJpaEntity.getTareWeight();
         this.netWeight = this.grossWeight - this.tareWeight;
-        this.entryTimestamp = weighBridgeTicketJpaEntity.getEntryTimestamp();
-        this.leaveTimestamp = weighBridgeTicketJpaEntity.getLeaveTimestamp();
+        this.entryWeightTime = weighBridgeTicketJpaEntity.getEntryWeightTime();
+        this.exitGrossWeight = weighBridgeTicketJpaEntity.getExitGrossWeight();
+        this.exitTareWeight = weighBridgeTicketJpaEntity.getExitTareWeight();
+        this.exitNetWeight = calculateExitNetWeight();
+        this.exitWeightTime = weighBridgeTicketJpaEntity.getExitWeighTime();
+    }
+
+    public double calculateExitNetWeight() {
+        return exitGrossWeight - exitTareWeight;
     }
 
     @Override
@@ -51,8 +67,11 @@ public class WeighBridgeTicket {
                 ", grossWeight=" + grossWeight +
                 ", tareWeight=" + tareWeight +
                 ", netWeight=" + netWeight +
-                ", entryTimestamp=" + entryTimestamp +
-                ", leaveTimestamp=" + leaveTimestamp +
+                ", entryWeightTime=" + entryWeightTime +
+                ", exitGrossWeight=" + exitGrossWeight +
+                ", exitTareWeight=" + exitTareWeight +
+                ", exitNetWeight=" + exitNetWeight +
+                ", exitWeightTime=" + exitWeightTime +
                 '}';
     }
 }

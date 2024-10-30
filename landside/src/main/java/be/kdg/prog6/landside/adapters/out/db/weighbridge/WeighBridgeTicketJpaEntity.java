@@ -27,12 +27,19 @@ public class WeighBridgeTicketJpaEntity {
     private double grossWeight;
     private double tareWeight;
     private double netWeight;
-    private LocalDateTime entryTimestamp;
-    private LocalDateTime leaveTimestamp;
+    private LocalDateTime entryWeightTime;
+    private double exitGrossWeight;
+    private double exitTareWeight;
+    private double exitNetWeight;
+    private LocalDateTime exitWeighTime;
 
-    public WeighBridgeTicketJpaEntity(WeighBridgeTicket.WeighbridgeTicketUUID uuid) {this.uuid = uuid.uuid();}
+    public WeighBridgeTicketJpaEntity(WeighBridgeTicket.WeighbridgeTicketUUID uuid) {
+        this.uuid = uuid.uuid();
+    }
 
-    public WeighBridgeTicket toWeighbridgeTicket() {return new WeighBridgeTicket(this);}
+    public WeighBridgeTicket toWeighbridgeTicket() {
+        return new WeighBridgeTicket(this);
+    }
 
     public WeighBridgeTicketJpaEntity(WeighBridgeTicket weighbridgeTicket) {
         this.uuid = weighbridgeTicket.getUuid().uuid();
@@ -40,8 +47,11 @@ public class WeighBridgeTicketJpaEntity {
         this.grossWeight = weighbridgeTicket.getGrossWeight();
         this.tareWeight = weighbridgeTicket.getTareWeight();
         this.netWeight = weighbridgeTicket.getNetWeight();
-        this.entryTimestamp = weighbridgeTicket.getEntryTimestamp();
-        this.leaveTimestamp = weighbridgeTicket.getLeaveTimestamp();
+        this.entryWeightTime = weighbridgeTicket.getEntryWeightTime();
+        this.exitGrossWeight = weighbridgeTicket.getExitGrossWeight();
+        this.exitTareWeight = weighbridgeTicket.getExitTareWeight();
+        this.exitNetWeight = weighbridgeTicket.getExitNetWeight();
+        this.exitWeighTime = weighbridgeTicket.getExitWeightTime();
     }
 
     @Override
@@ -52,8 +62,11 @@ public class WeighBridgeTicketJpaEntity {
                 ", grossWeight=" + grossWeight +
                 ", tareWeight=" + tareWeight +
                 ", netWeight=" + netWeight +
-                ", entryTimestamp=" + entryTimestamp +
-                ", leaveTimestamp=" + leaveTimestamp +
+                ", entryWeightTime=" + entryWeightTime +
+                ", exitGrossWeight=" + exitGrossWeight +
+                ", exitTareWeight=" + exitTareWeight +
+                ", exitNetWeight=" + exitNetWeight +
+                ", exitWeighTime=" + exitWeighTime +
                 '}';
     }
 }

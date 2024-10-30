@@ -8,4 +8,6 @@ public interface WeighBridgeTicketLoadPort {
 
     Optional<WeighBridgeTicket> findByLicensePlate(String licensePlate);
 
+    void save(WeighBridgeTicket weighBridgeTicket);
+
 }

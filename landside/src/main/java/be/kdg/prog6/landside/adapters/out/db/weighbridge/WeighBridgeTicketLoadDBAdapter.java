@@ -20,4 +20,10 @@ public class WeighBridgeTicketLoadDBAdapter implements WeighBridgeTicketLoadPort
         return weighBridgeTicketRepository.findByLicensePlate(licensePlate)
                 .map(WeighBridgeTicketJpaEntity::toWeighbridgeTicket);
     }
+
+    @Override
+    public void save(WeighBridgeTicket weighBridgeTicket) {
+        WeighBridgeTicketJpaEntity entity = new WeighBridgeTicketJpaEntity(weighBridgeTicket);
+        weighBridgeTicketRepository.save(entity);
+    }
 }

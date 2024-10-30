@@ -3,8 +3,9 @@ package be.kdg.prog6.landside.adapters.in.web;
 import be.kdg.prog6.landside.core.DefaultCreateWeighBridgeTicketUseCase;
 import be.kdg.prog6.landside.domain.Truck;
 import be.kdg.prog6.landside.domain.WeighBridgeTicket;
-import be.kdg.prog6.landside.ports.in.CreateWeighBridgeTicketCommand;
+import be.kdg.prog6.landside.ports.in.CreateEntryWeighBridgeTicketCommand;
 import be.kdg.prog6.landside.ports.in.CreateWeighBridgeTicketUseCase;
+import be.kdg.prog6.landside.ports.in.UpdateExitWeighBridgeTicketCommand;
 import be.kdg.prog6.landside.ports.out.TruckLoadPort;
 import be.kdg.prog6.landside.ports.out.WeighBridgeTicketLoadPort;
 import org.slf4j.Logger;
@@ -24,7 +25,10 @@ public class WeighBridgeController {
     private final TruckLoadPort truckLoadPort;
 
 
-    public WeighBridgeController(DefaultCreateWeighBridgeTicketUseCase createWeighBridgeTicketUseCase, WeighBridgeTicketLoadPort weighBridgeTicketLoadPort, TruckLoadPort truckLoadPort) {
+    public WeighBridgeController(
+            DefaultCreateWeighBridgeTicketUseCase createWeighBridgeTicketUseCase,
+            WeighBridgeTicketLoadPort weighBridgeTicketLoadPort,
+            TruckLoadPort truckLoadPort) {
         this.createWeighBridgeTicketUseCase = createWeighBridgeTicketUseCase;
         this.weighBridgeTicketLoadPort = weighBridgeTicketLoadPort;
         this.truckLoadPort = truckLoadPort;
@@ -40,16 +44,20 @@ public class WeighBridgeController {
         }
 
         Truck truck = truckOptional.get();
-        double grossWeight = truck.getGrossWeight();
-        double tareWeight = truck.getTareWeight();
-        double netWeight = grossWeight - tareWeight;
+        double entryGrossWeight = truck.getGrossWeight();
+        double entryTareWeight = truck.getTareWeight();
+        double entryNetWeight = truck.calculateNetWeight(entryGrossWeight);
 
-        var weighBridgeTicketCommand = new CreateWeighBridgeTicketCommand(
+        var weighBridgeTicketCommand = new CreateEntryWeighBridgeTicketCommand(
                 licensePlate,
-                grossWeight,
-                tareWeight,
-                netWeight,
-                LocalDateTime.now()
+                entryGrossWeight,
+                entryTareWeight,
+                entryNetWeight,
+                LocalDateTime.now(),
+                0,
+                0,
+                0,
+                null
         );
 
         var weighBridgeTicket = createWeighBridgeTicketUseCase.createWeighBridgeTicket(weighBridgeTicketCommand);
@@ -58,6 +66,44 @@ public class WeighBridgeController {
                 "Created WBT {} for truck {} with license plate {}.",
                 weighBridgeTicket.getUuid(),
                 truck.getLicensePlate(),
+                licensePlate
+        );
+
+        return ResponseEntity.ok(weighBridgeTicket);
+    }
+
+    @PutMapping("/weighbridgeticket/{licensePlate}/exit")
+    public ResponseEntity<WeighBridgeTicket> updateWeighBridgeTicketOnExit(
+            @PathVariable String licensePlate) {
+
+        var weighbridgeTicketOptional = weighBridgeTicketLoadPort.findByLicensePlate(licensePlate);
+
+        if (weighbridgeTicketOptional.isEmpty()) {
+            LOGGER.info("No weighbridge ticket retrieved for license plate: {}", licensePlate);
+            return ResponseEntity.status(404).body(null);
+        }
+
+        WeighBridgeTicket weighBridgeTicket = weighbridgeTicketOptional.get();
+
+        Optional<Truck> truckOptional = truckLoadPort.findByLicensePlate(licensePlate);
+
+        if (truckOptional.isEmpty()) {
+            LOGGER.info("No truck found for license plate: {}", licensePlate);
+            return ResponseEntity.status(404).body(null);
+        }
+
+        Truck truck = truckOptional.get();
+
+        weighBridgeTicket.setExitGrossWeight(truck.getGrossWeight());
+        weighBridgeTicket.setExitTareWeight(truck.getTareWeight());
+        weighBridgeTicket.setExitNetWeight(truck.calculateNetWeight(weighBridgeTicket.getExitGrossWeight()));
+        weighBridgeTicket.setExitWeightTime(LocalDateTime.now());
+
+        weighBridgeTicketLoadPort.save(weighBridgeTicket);
+
+        LOGGER.info(
+                "Updated WBT {} for truck {} with exit weights.",
+                weighBridgeTicket.getUuid(),
                 licensePlate
         );
 
@@ -81,9 +127,12 @@ public class WeighBridgeController {
     public record WeighbridgeTicketDTO(
             String uuid,
             String licensePlate,
-            double grossWeight,
-            double tareWeight,
-            double netWeight,
+            double entryGrossWeight,
+            double entryTareWeight,
+            double entryNetWeight,
+            double exitGrossWeight,
+            double exitTareWeight,
+            double exitNetWeight,
             LocalDateTime entryTimestamp,
             LocalDateTime leaveTimestamp
     ) {
@@ -94,8 +143,11 @@ public class WeighBridgeController {
                     weighbridgeTicket.getGrossWeight(),
                     weighbridgeTicket.getTareWeight(),
                     weighbridgeTicket.getNetWeight(),
-                    weighbridgeTicket.getEntryTimestamp(),
-                    weighbridgeTicket.getLeaveTimestamp()
+                    weighbridgeTicket.getExitGrossWeight(),
+                    weighbridgeTicket.getExitTareWeight(),
+                    weighbridgeTicket.getExitNetWeight(),
+                    weighbridgeTicket.getEntryWeightTime(),
+                    weighbridgeTicket.getExitWeightTime()
             );
         }
     }
