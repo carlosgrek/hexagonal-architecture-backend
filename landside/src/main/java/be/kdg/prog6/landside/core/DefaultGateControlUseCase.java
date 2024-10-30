@@ -3,6 +3,8 @@ package be.kdg.prog6.landside.core;
 import be.kdg.prog6.landside.domain.Appointment;
 import be.kdg.prog6.landside.ports.in.GateControlUseCase;
 import be.kdg.prog6.landside.ports.out.AppointmentLoadPort;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -11,6 +13,8 @@ import java.util.Random;
 
 @Service
 public class DefaultGateControlUseCase implements GateControlUseCase {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(DefaultGateControlUseCase.class);
 
     private final AppointmentLoadPort appointmentLoadPort;
     private final Random random = new Random();
@@ -24,17 +28,52 @@ public class DefaultGateControlUseCase implements GateControlUseCase {
         LocalDateTime now = LocalDateTime.now();
         List<Appointment> appointments = appointmentLoadPort.getAll();
 
-        boolean isTruckRecognized = appointments.stream()
-                .anyMatch(appointment -> appointment.getLicensePlate().equalsIgnoreCase(licensePlate) &&
-                        appointment.getStartTime().isBefore(now) &&
-                        appointment.getStartTime().plusHours(1).isAfter(now));
+        Appointment matchingAppointment = appointments.stream()
+                .filter(appointment -> appointment.getLicensePlate().equalsIgnoreCase(licensePlate))
+                .findFirst()
+                .orElse(null);
 
-        if (isTruckRecognized) {
-            System.out.println("Gate opened for truck with license plate: " + licensePlate);
-            return true;
-        } else {
-            System.out.println("Entry denied for truck with license plate: " + licensePlate);
+        if (matchingAppointment == null) {
+            LOGGER.warn("Entry denied for unrecognized truck with license plate: {}", licensePlate);
             return false;
+        }
+
+        LocalDateTime scheduledStartTime = matchingAppointment.getStartTime();
+        LocalDateTime windowEndTime = scheduledStartTime.plusHours(1);
+
+        if (now.isBefore(scheduledStartTime)) {
+            LOGGER.info("Truck with license plate {} must wait until {}", licensePlate, scheduledStartTime);
+            return false;
+        }
+
+        if (now.isAfter(windowEndTime)) {
+            LOGGER.info("Truck with license plate {} arrived late.", licensePlate);
+            return true;
+        }
+
+        LOGGER.info("Gate opened for truck with license plate: {}", licensePlate);
+        return true;
+    }
+
+    @Override
+    public String checkArrivalTime(String licensePlate) {
+        LocalDateTime now = LocalDateTime.now();
+        Appointment appointment = appointmentLoadPort.getAppointmentByLicensePlate(licensePlate);
+
+        if (appointment == null) {
+            return "No appointment found for license plate: " + licensePlate;
+        }
+
+        LocalDateTime scheduledTime = appointment.getStartTime();
+        LocalDateTime lateThresholdTime = scheduledTime.plusHours(1);
+
+        if (now.isBefore(scheduledTime)) {
+            return "Truck with license plate " + licensePlate + " has not yet arrived.";
+        } else if (now.isAfter(lateThresholdTime)) {
+            long lateByMinutes = java.time.Duration.between(lateThresholdTime, now).toMinutes();
+            return "Truck with license plate " + licensePlate + " arrived " + lateByMinutes + " minutes late.";
+        } else {
+            return "Truck with license plate " + licensePlate + " arrived on time.";
         }
     }
 

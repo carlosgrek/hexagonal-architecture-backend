@@ -24,4 +24,16 @@ public class AppointmentLoadDBAdapter implements AppointmentLoadPort {
         LOGGER.debug("Loaded {} appointments from the database.", appointments.size());
         return appointments;
     }
+
+    @Override
+    public Appointment getAppointmentByLicensePlate(String licensePlate) {
+        var appointmentJpaEntity = appointmentRepository.findByLicensePlate(licensePlate);
+        if (appointmentJpaEntity != null) {
+            LOGGER.debug("Found appointment for license plate: {}", licensePlate);
+            return appointmentJpaEntity.toAppointment();
+        }
+        LOGGER.warn("No appointment found for license plate: {}", licensePlate);
+        return null;
+    }
+
 }

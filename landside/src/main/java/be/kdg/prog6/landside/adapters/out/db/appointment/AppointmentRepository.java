@@ -8,4 +8,6 @@ import java.util.UUID;
 @Repository
 public interface AppointmentRepository extends JpaRepository<AppointmentJpaEntity, UUID> {
 
+    AppointmentJpaEntity findByLicensePlate(String licensePlate);
+
 }

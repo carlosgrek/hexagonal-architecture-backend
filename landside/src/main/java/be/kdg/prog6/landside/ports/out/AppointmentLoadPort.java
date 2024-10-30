@@ -8,4 +8,6 @@ public interface AppointmentLoadPort {
 
     List<Appointment> getAll();
 
+    Appointment getAppointmentByLicensePlate(String licensePlate);
+
 }
