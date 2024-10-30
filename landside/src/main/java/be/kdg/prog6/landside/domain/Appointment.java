@@ -15,7 +15,7 @@ public class Appointment {
 
     public record AppointmentUUID(UUID uuid) {}
     private AppointmentUUID uuid;
-    private UUID sellerId;
+    private Seller.SellerUUID sellerUUID;
     private String licensePlate;
     private RawMaterial rawMaterial;
     private LocalDateTime startTime;
@@ -27,7 +27,7 @@ public class Appointment {
 
     public Appointment(CreateAppointmentCommand createAppointmentCommand) {
         this.uuid = new AppointmentUUID(UUID.randomUUID());
-        this.sellerId = createAppointmentCommand.sellerId();
+        this.sellerUUID = createAppointmentCommand.selleruuid();
         this.licensePlate = createAppointmentCommand.licensePlate();
         this.rawMaterial = createAppointmentCommand.rawMaterial();
         this.startTime = createAppointmentCommand.startTime();
@@ -36,7 +36,7 @@ public class Appointment {
 
     public Appointment(AppointmentJpaEntity appointmentJpaEntity) {
         this.uuid = new AppointmentUUID(UUID.randomUUID());
-        this.sellerId = appointmentJpaEntity.getSellerId();
+        this.sellerUUID = new Seller.SellerUUID(appointmentJpaEntity.getSellerUUID());
         this.licensePlate = appointmentJpaEntity.getLicensePlate();
         this.rawMaterial = appointmentJpaEntity.getRawMaterial();
         this.startTime = appointmentJpaEntity.getStartTime();
@@ -47,7 +47,7 @@ public class Appointment {
     public String toString() {
         return "Appointment{" +
                 "uuid=" + uuid +
-                ", sellerId=" + sellerId +
+                ", selleruuid=" + sellerUUID +
                 ", licensePlate='" + licensePlate + '\'' +
                 ", rawMaterial=" + rawMaterial +
                 ", startTime=" + startTime +

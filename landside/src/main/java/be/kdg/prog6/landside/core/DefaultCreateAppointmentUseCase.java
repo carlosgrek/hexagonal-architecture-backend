@@ -1,6 +1,8 @@
 package be.kdg.prog6.landside.core;
 
 import be.kdg.prog6.landside.domain.Appointment;
+import be.kdg.prog6.landside.domain.Seller;
+import be.kdg.prog6.landside.domain.Warehouse;
 import be.kdg.prog6.landside.ports.in.CreateAppointmentCommand;
 import be.kdg.prog6.landside.ports.in.CreateAppointmentUseCase;
 import be.kdg.prog6.landside.ports.out.AppointmentCreatedPort;

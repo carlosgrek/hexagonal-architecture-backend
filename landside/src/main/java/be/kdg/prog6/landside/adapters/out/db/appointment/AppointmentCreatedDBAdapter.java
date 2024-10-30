@@ -21,7 +21,7 @@ public class AppointmentCreatedDBAdapter implements AppointmentCreatedPort {
         AppointmentJpaEntity appointmentJpaEntity = new AppointmentJpaEntity(appointment);
         LOGGER.debug(
                 "Saving Appointment {} for {} to the database.",
-                appointment.getUuid(), appointment.getSellerId()
+                appointment.getUuid(), appointment.getSellerUUID()
         );
         appointmentRepository.save(appointmentJpaEntity);
     }

@@ -1,77 +1,71 @@
-//package be.kdg.prog6.boundedcontextA.domain;
-//
-//import lombok.Getter;
-//
-//import java.util.HashMap;
-//import java.util.Map;
-//
-//public class Warehouse {
-//    @Getter
-//    private final String warehouseId;
-//    @Getter
-//    private final String materialType;
-//    @Getter
-//    private final double totalCapacity;
-//    @Getter
-//    private double currentStorage;
-//    private final Map<Long, Double> storageHistory;
-//    private static final double CAPACITY_THRESHOLD = 0.80;
-//    private static final double OVERFLOW_CAPACITY = 1.10;
-//
-//    public Warehouse(String warehouseId, String materialType, double totalCapacity) {
-//        this.warehouseId = warehouseId;
-//        this.materialType = materialType;
-//        this.totalCapacity = totalCapacity;
-//        this.currentStorage = 0.0;
-//        this.storageHistory = new HashMap<>();
-//    }
-//
-//
-//    public boolean hasCapacityFor(double quantity) {
-//        return (currentStorage + quantity) <= totalCapacity * OVERFLOW_CAPACITY;
-//    }
-//
-//    public boolean canAcceptNewAppointment() {
-//        return currentStorage <= totalCapacity * CAPACITY_THRESHOLD;
-//    }
-//
-//    public boolean canHandleOverflow(double quantity) {
-//        return (currentStorage + quantity) <= totalCapacity * OVERFLOW_CAPACITY;
-//    }
-//
-//    public void addMaterial(double quantity, long timestamp) {
-//        if (!hasCapacityFor(quantity)) {
-//            throw new IllegalStateException("Not enough available capacity to store material.");
-//        }
-//        this.currentStorage += quantity;
-//        storageHistory.put(timestamp, quantity);
-//    }
-//
-//    public void removeMaterial(double quantity) {
-//        if (quantity > currentStorage) {
-//            throw new IllegalStateException("Not enough material in storage to remove the requested quantity.");
-//        }
-//        this.currentStorage -= quantity;
-//
-//        // update the storage history by removing from the oldest stock first
-//        long oldestTimestamp = getOldestStockTimestamp();
-//        double oldestQuantity = storageHistory.get(oldestTimestamp);
-//        if (quantity >= oldestQuantity) {
-//            storageHistory.remove(oldestTimestamp);
-//            removeMaterial(quantity - oldestQuantity);
-//        } else {
-//            storageHistory.put(oldestTimestamp, oldestQuantity - quantity);
-//        }
-//    }
-//
-//    private long getOldestStockTimestamp() {
-//        return storageHistory.keySet().stream().min(Long::compareTo)
-//                .orElseThrow(() -> new IllegalStateException("No stock available in the warehouse."));
-//    }
-//
-//    public double getOldestStock() {
-//        return storageHistory.values().stream().findFirst()
-//                .orElseThrow(() -> new IllegalStateException("No stock available in the warehouse."));
-//    }
-//
-//}
+package be.kdg.prog6.landside.domain;
+
+import lombok.Getter;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.Optional;
+import java.util.UUID;
+
+@Getter
+public class Warehouse {
+
+    private WarehouseUUID warehouseUUID;
+
+    private BigDecimal baseStorage = BigDecimal.ZERO;
+    private LocalDateTime baseStorageDate;
+    private ActivityWindow activityWindow;
+
+    private final Seller.SellerUUID seller;
+
+
+    public Warehouse(WarehouseUUID warehouseUUID, Seller.SellerUUID seller, ActivityWindow activityWindow) {
+        this.warehouseUUID = warehouseUUID;
+        this.seller = seller;
+        this.activityWindow = activityWindow;
+        this.baseStorageDate = null;
+        this.baseStorage = BigDecimal.ZERO;
+    }
+
+    public Warehouse(WarehouseUUID warehouseUUID, Seller.SellerUUID seller, ActivityWindow activityWindow, BigDecimal baseStorage, LocalDateTime baseStorageDate) {
+        this(warehouseUUID, seller, activityWindow);
+        this.baseStorage = baseStorage;
+        this.baseStorageDate = baseStorageDate;
+    }
+
+    public record WarehouseUUID(UUID uuid) {
+    }
+
+
+    public WarehouseActivity addMaterial(BigDecimal material) {
+        WarehouseActivity activity = new WarehouseActivity(WarehouseAction.PUT_IN, material, LocalDateTime.now());
+        activityWindow.add(activity);
+        return activity;
+    }
+
+    public Optional<WarehouseActivity> removeMaterial(BigDecimal amount) {
+        if ((getStorage().compareTo(amount) >= 0) && (amount.compareTo(BigDecimal.ZERO) > 0)) {
+            WarehouseActivity activity = new WarehouseActivity(WarehouseAction.TAKE_OUT, amount, LocalDateTime.now());
+            activityWindow.add(activity);
+            return Optional.of(activity);
+
+        }
+        return Optional.empty();
+    }
+
+    public BigDecimal getStorage() {
+        System.out.println(">>>>>>>>> Start of window: " + activityWindow.getStartTimestamp());
+        return baseStorage.add(activityWindow.calculateStorage());
+    }
+
+    public void snapshotStorage() {
+        baseStorage = getStorage();
+        baseStorageDate = LocalDateTime.now();
+    }
+
+    public void addWarehouseActivity(WarehouseActivity warehouseActivity) {
+        this.activityWindow.add(warehouseActivity);
+    }
+
+}
+

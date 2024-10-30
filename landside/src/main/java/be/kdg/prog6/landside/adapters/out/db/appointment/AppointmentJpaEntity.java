@@ -22,7 +22,7 @@ public class AppointmentJpaEntity {
     @Id
     @JdbcTypeCode(Types.VARCHAR)
     private UUID uuid;
-    private UUID sellerId;
+    private UUID sellerUUID;
     private String licensePlate;
     @Enumerated(EnumType.STRING)
     private RawMaterial rawMaterial;
@@ -39,7 +39,7 @@ public class AppointmentJpaEntity {
 
     public AppointmentJpaEntity(Appointment appointment) {
         this.uuid = appointment.getUuid().uuid();
-        this.sellerId = appointment.getSellerId();
+        this.sellerUUID = appointment.getSellerUUID().uuid();
         this.licensePlate = appointment.getLicensePlate();
         this.rawMaterial = appointment.getRawMaterial();
         this.startTime = appointment.getStartTime();
@@ -50,7 +50,7 @@ public class AppointmentJpaEntity {
     public String toString() {
         return "AppointmentJpaEntity{" +
                 "uuid=" + uuid +
-                ", sellerId='" + sellerId + '\'' +
+                ", selleruuid='" + sellerUUID + '\'' +
                 ", licensePlate='" + licensePlate + '\'' +
                 ", rawMaterial=" + rawMaterial +
                 ", startTime=" + startTime +

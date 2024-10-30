@@ -3,7 +3,7 @@ package be.kdg.prog6.landside.adapters.out.amqp;
 import be.kdg.prog6.common.events.EventCatalog;
 import be.kdg.prog6.common.events.EventHeader;
 import be.kdg.prog6.common.events.EventMessage;
-import be.kdg.prog6.landside.adapters.config.RabbitMQTopology;
+import be.kdg.prog6.landside.adapters.config.RabbitMQModuleTopology;
 import be.kdg.prog6.landside.domain.Appointment;
 import be.kdg.prog6.landside.events.AppointmentReceivedEvent;
 import be.kdg.prog6.landside.ports.out.AppointmentCreatedPort;
@@ -34,7 +34,7 @@ public class AppointmentCreateAMQPPublisher implements AppointmentCreatedPort {
         var eventHeader = EventHeader.builder().eventID(UUID.randomUUID()).eventCatalog(EventCatalog.APPOINTMENT_CREATED).build();
         var eventBody = new AppointmentReceivedEvent(appointment);
         try {
-            rabbitTemplate.convertAndSend(RabbitMQTopology.APPOINTMENT_EVENTS_FAN_OUT, "appointment.created", EventMessage.builder().eventHeader(eventHeader).eventBody(objectMapper.writeValueAsString(eventBody)).build());
+            rabbitTemplate.convertAndSend(RabbitMQModuleTopology.APPOINTMENT_EVENTS_FAN_OUT, "appointment.created", EventMessage.builder().eventHeader(eventHeader).eventBody(objectMapper.writeValueAsString(eventBody)).build());
             LOGGER.info("Appointment created!");
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
