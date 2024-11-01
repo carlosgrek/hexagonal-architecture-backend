@@ -1,6 +1,8 @@
 package be.kdg.prog6.landside.ports.in;
 
-import be.kdg.prog6.landside.domain.Seller;
+import be.kdg.prog6.landside.domain.RawMaterial;
 
-public record GiveMaterialCommand(Seller.SellerUUID sellerUUID, String licensePlate) {
+import java.util.UUID;
+
+public record GiveMaterialCommand(UUID sellerUUID, String licensePlate, RawMaterial rawMaterial) {
 }

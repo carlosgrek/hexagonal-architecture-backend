@@ -6,6 +6,6 @@ import java.util.UUID;
 
 public interface WarehouseCreatePort {
 
-    void warehouseCreated(UUID sellerUUID, Warehouse warehouse);
+    void warehouseCreated(Warehouse warehouse);
 
 }

@@ -13,10 +13,12 @@ import be.kdg.prog6.landside.adapters.config.RabbitMQModuleTopology;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+@Component
 public class WarehouseUpdateAMQPPublisher implements WarehouseActivityCreatePort {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(WarehouseUpdateAMQPPublisher.class);
@@ -34,7 +36,7 @@ public class WarehouseUpdateAMQPPublisher implements WarehouseActivityCreatePort
         LOGGER.info("Publishing Warehouse Creation Activity to RabbitMQ");
         var header = EventHeader.builder().eventID(UUID.randomUUID()).eventCatalog(EventCatalog.WAREHOUSE_ACTIVITY_CREATED).build();
         var eventBody = new WarehouseActivityCreatedEvent(warehouseUUID.uuid(), warehouseActivity.action().name(), warehouseActivity.amount(), LocalDateTime.now());
-        EventMessage eventMessage = null;
+        EventMessage eventMessage;
         try {
             eventMessage = EventMessage.builder().eventHeader(header).eventBody(objectMapper.writeValueAsString(eventBody)).build();
             rabbitTemplate.convertAndSend(RabbitMQModuleTopology.WAREHOUSE_EVENTS_FAN_OUT, "warehouse.activity.created", eventMessage);

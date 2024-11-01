@@ -37,8 +37,8 @@ public class TruckController {
     public ResponseEntity<TruckDTO> createTruck(@RequestBody CreateTruckCommand createTruckCommand) {
         var truck = createTruckUseCase.createTruck(createTruckCommand);
         LOGGER.info(
-                "Created a truck with license plate: {}  for seller: {} with a gross weight of {} tons, tare weight of {} tons, net weight of {} tons.",
-                truck.getLicensePlate(), truck.getSellerUUID(), truck.getGrossWeight(), truck.getTareWeight(), truck.getNetWeight()
+                "Created a truck carrying {} with license plate: {} for seller: {} with a gross weight of {} tons, tare weight of {} tons, net weight of {} tons.",
+                truck.getRawMaterial(), truck.getLicensePlate(), truck.getSellerUUID(), truck.getGrossWeight(), truck.getTareWeight(), truck.getNetWeight()
         );
         return ResponseEntity.ok(new TruckDTO(truck));
     }

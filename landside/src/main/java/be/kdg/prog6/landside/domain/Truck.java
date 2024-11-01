@@ -6,14 +6,13 @@ import be.kdg.prog6.landside.ports.in.CreateTruckCommand;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.Objects;
-
 @Getter
 @Setter
 public class Truck {
 
     private String licensePlate;
     private Seller.SellerUUID sellerUUID;
+    private RawMaterial rawMaterial;
     private double grossWeight;
     private double tareWeight;
     private double netWeight;
@@ -25,6 +24,7 @@ public class Truck {
     public Truck (CreateTruckCommand createTruckCommand) {
         this.licensePlate = createTruckCommand.licensePlate();
         this.sellerUUID = createTruckCommand.selleruuid();
+        this.rawMaterial = createTruckCommand.rawMaterial();
         this.grossWeight = Math.max(0, createTruckCommand.grossWeight());
         this.tareWeight = Math.max(0, createTruckCommand.tareWeight());
         this.netWeight = Math.max(0, calculateNetWeight(this.grossWeight));
@@ -33,6 +33,7 @@ public class Truck {
     public Truck (TruckJpaEntity truckJpaEntity) {
         this.sellerUUID = new Seller.SellerUUID(truckJpaEntity.getSellerUUID());
         this.licensePlate = truckJpaEntity.getLicensePlate();
+        this.rawMaterial = truckJpaEntity.getRawMaterial();
         this.grossWeight = truckJpaEntity.getGrossWeight();
         this.tareWeight = truckJpaEntity.getTareWeight();
         this.netWeight = truckJpaEntity.getNetWeight();
@@ -47,22 +48,11 @@ public class Truck {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Truck truck = (Truck) o;
-        return Objects.equals(licensePlate, truck.licensePlate);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(licensePlate);
-    }
-
-    @Override
     public String toString() {
         return "Truck{" +
-                "licensePlate=" + licensePlate +
+                "licensePlate='" + licensePlate + '\'' +
+                ", sellerUUID=" + sellerUUID +
+                ", rawMaterial=" + rawMaterial +
                 ", grossWeight=" + grossWeight +
                 ", tareWeight=" + tareWeight +
                 ", netWeight=" + netWeight +

@@ -36,5 +36,4 @@ public class TimeSlot {
         return maxAppointments - appointments.size();
     }
 
-
 }

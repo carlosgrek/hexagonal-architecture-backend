@@ -1,12 +1,15 @@
 package be.kdg.prog6.landside.ports.in;
 
+import be.kdg.prog6.landside.domain.RawMaterial;
 import be.kdg.prog6.landside.domain.Seller;
+import be.kdg.prog6.landside.domain.Warehouse;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 public interface WarehouseStorageQuery {
 
-    BigDecimal getStorage(WarehouseStorageCommand warehouseStorageCommand);
+    BigDecimal getStorageForWarehouse(UUID warehouseUUID);
 
-    BigDecimal getStorageForWarehouseSeller(Seller.SellerUUID sellerUUID);
+    BigDecimal getStorage(UUID sellerUUID, RawMaterial rawMaterial);
 }

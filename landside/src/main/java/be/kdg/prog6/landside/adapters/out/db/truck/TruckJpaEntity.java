@@ -1,9 +1,8 @@
 package be.kdg.prog6.landside.adapters.out.db.truck;
 
+import be.kdg.prog6.landside.domain.RawMaterial;
 import be.kdg.prog6.landside.domain.Truck;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -23,6 +22,8 @@ public class TruckJpaEntity {
     @JdbcTypeCode(Types.VARCHAR)
     private String licensePlate;
     private UUID sellerUUID;
+    @Enumerated(EnumType.STRING)
+    private RawMaterial rawMaterial;
     private double grossWeight;
     private double tareWeight;
     private double netWeight;
@@ -34,6 +35,7 @@ public class TruckJpaEntity {
     public TruckJpaEntity(Truck truck) {
         this.licensePlate = truck.getLicensePlate();
         this.sellerUUID = truck.getSellerUUID().uuid();
+        this.rawMaterial = truck.getRawMaterial();
         this.grossWeight = truck.getGrossWeight();
         this.tareWeight = truck.getTareWeight();
         this.netWeight = truck.getNetWeight();

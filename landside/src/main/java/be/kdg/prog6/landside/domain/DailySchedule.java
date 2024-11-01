@@ -29,8 +29,4 @@ public class DailySchedule {
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("No time slot available for the given time."));
     }
-
-    public List<TimeSlot> getTimeSlots() {
-        return timeSlots;
-    }
 }

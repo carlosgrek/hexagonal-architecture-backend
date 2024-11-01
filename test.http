@@ -20,8 +20,9 @@ Authorization: Bearer {{access_token}}
   "selleruuid": {
     "uuid": "a1f5b22c-7e55-4d2e-8a92-1b0e6b8b3bba"
   },
+  "rawMaterial": "GYPSUM",
   "licensePlate": "ABCD1234",
-  "grossWeight": 25000.0,
+  "grossWeight": 20000.0,
   "tareWeight": 10000.0
 }
 
@@ -31,12 +32,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "selleruuid": {
-    "uuid": "a1f5b22c-7e55-4d2e-8a92-1b0e6b8b3bba"
-  },
   "licensePlate": "ABCD1234",
-  "rawMaterial": "GYPSUM",
-  "startTime": "2024-10-30T14:00:00"
+  "startTime": "2024-11-01T09:00:00"
 }
 
 ### Check Truck license plate at Gate
@@ -61,10 +58,5 @@ Authorization: Bearer {{access_token}}
 
 ### Update the WeighBridgeTicket on exit
 PATCH http://localhost:8091/landside/weighbridge/weighbridgeticket/ABCD1234/exit HTTP/1.1
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-### Query storage for seller
-GET http://localhost:8091/landside/warehouses/seller/a1f5b22c-7e55-4d2e-8a92-1b0e6b8b3bba HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer {{access_token}}

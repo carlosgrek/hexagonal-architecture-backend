@@ -9,17 +9,15 @@ import be.kdg.prog6.landside.events.AppointmentReceivedEvent;
 import be.kdg.prog6.landside.ports.out.AppointmentCreatedPort;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
 @Component
+@Slf4j
 public class AppointmentCreateAMQPPublisher implements AppointmentCreatedPort {
-
-    public static final Logger LOGGER = LoggerFactory.getLogger(AppointmentCreateAMQPPublisher.class);
 
     private final RabbitTemplate rabbitTemplate;
     private final ObjectMapper objectMapper;
@@ -35,7 +33,7 @@ public class AppointmentCreateAMQPPublisher implements AppointmentCreatedPort {
         var eventBody = new AppointmentReceivedEvent(appointment);
         try {
             rabbitTemplate.convertAndSend(RabbitMQModuleTopology.APPOINTMENT_EVENTS_FAN_OUT, "appointment.created", EventMessage.builder().eventHeader(eventHeader).eventBody(objectMapper.writeValueAsString(eventBody)).build());
-            LOGGER.info("Appointment created!");
+            log.info("Appointment created!");
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }

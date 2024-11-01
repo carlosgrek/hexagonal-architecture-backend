@@ -40,4 +40,10 @@ public class ActivityWindow {
         return activities.add(activity);
     }
 
+
+    public List<WarehouseActivity> getActivities() {
+        return new ArrayList<>(activities);
+    }
+
+
 }
