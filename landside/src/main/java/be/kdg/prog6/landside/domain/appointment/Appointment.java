@@ -1,4 +1,4 @@
-package be.kdg.prog6.landside.domain.appoitment;
+package be.kdg.prog6.landside.domain.appointment;
 
 import be.kdg.prog6.common.domain.RawMaterial;
 import be.kdg.prog6.landside.domain.truck.Truck;

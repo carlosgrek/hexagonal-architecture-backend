@@ -1,7 +1,7 @@
 package be.kdg.prog6.landside.adapters.in.dto.react;
 
 import be.kdg.prog6.common.domain.RawMaterial;
-import be.kdg.prog6.landside.domain.appoitment.AppointmentId;
+import be.kdg.prog6.landside.domain.appointment.AppointmentId;
 import be.kdg.prog6.landside.domain.truck.LicensePlate;
 
 import java.time.LocalDateTime;

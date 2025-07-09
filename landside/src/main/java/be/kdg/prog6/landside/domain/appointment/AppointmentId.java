@@ -1,4 +1,4 @@
-package be.kdg.prog6.landside.domain.appoitment;
+package be.kdg.prog6.landside.domain.appointment;
 
 import java.util.UUID;
 
