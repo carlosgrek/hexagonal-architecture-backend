@@ -7,13 +7,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/make-appointment")
+@RequestMapping("/appointments")
 public class MakeAppointmentController {
     private final MakeAppointmentUseCase makeAppointmentUseCase;
     private static final Logger LOG = LoggerFactory.getLogger(MakeAppointmentController.class);
@@ -24,20 +21,21 @@ public class MakeAppointmentController {
 
     @PostMapping
 //    @PreAuthorize("hasAuthority('user')")
-    public ResponseEntity<String> makeAppointmentForATruck(@RequestBody MakeAppointmentDTO appoitmentDTO) {
+    public ResponseEntity<String> createAppointment(@RequestBody MakeAppointmentDTO appointmentDTO) {
         try {
             MakeAppointmentCommand makeAppointmentCommand =
                     new MakeAppointmentCommand(
-                            appoitmentDTO.getLicensePlate(),
-                            appoitmentDTO.getRawMaterial(),
-                            appoitmentDTO.getDateTime(),
-                            appoitmentDTO.getSellerId()
+                            appointmentDTO.getLicensePlate(),
+                            appointmentDTO.getRawMaterial(),
+                            appointmentDTO.getDateTime(),
+                            appointmentDTO.getSellerId()
                     );
 
             makeAppointmentUseCase.makeAppointment(makeAppointmentCommand);
-            LOG.info("Successfully created an appointment");
-            return ResponseEntity.ok("Appointment made");
+            LOG.info("Successfully created an appointment for license plate: {}", appointmentDTO.getLicensePlate());
+            return ResponseEntity.status(HttpStatus.CREATED).body("Appointment successfully created");
         } catch (Exception e) {
+            LOG.error("Error while creating appointment", e);
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Error: " + e.getMessage());
         }
     }

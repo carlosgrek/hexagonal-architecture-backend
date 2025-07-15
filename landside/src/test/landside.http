@@ -1,0 +1,28 @@
+### Get access token from Keycloak
+POST http://localhost:8180/realms/minerals/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id=backend&client_secret=kAc1A0VIsOv2WXgldyBmSy4nSWRuXELN&username=carlos&password=password&grant_type=password&scope=openid
+
+> {%
+    client.global.set("accessToken", response.body.access_token);
+%}
+
+
+### Create a new appointment
+POST http://localhost:8091/landside/appointments
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "licensePlate": {
+    "licensePlate": "abc123"
+  },
+  "rawMaterial": {
+    "name": "slag"
+  },
+  "dateTime": "2025-07-15T15:22:00",
+  "sellerId": {
+    "customerId": "550e8400-e29b-41d4-a716-446655440002"
+  }
+}
