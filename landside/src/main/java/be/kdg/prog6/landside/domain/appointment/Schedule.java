@@ -113,8 +113,6 @@ public class Schedule {
                 .findFirst();
     }
 
-
-
     public LocalDate getDate() {
         return date;
     }
@@ -123,4 +121,3 @@ public class Schedule {
         return appointments;
     }
 }
-
