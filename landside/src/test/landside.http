@@ -21,8 +21,42 @@ Authorization: Bearer {{accessToken}}
   "rawMaterial": {
     "name": "slag"
   },
-  "dateTime": "2025-07-15T15:22:00",
+  "dateTime": "2025-07-15T16:04:00",
   "sellerId": {
     "customerId": "550e8400-e29b-41d4-a716-446655440002"
   }
+}
+
+### Recognize the truck (success)
+POST http://localhost:8091/landside/start-appointment
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "arrivedTruck": {
+    "licensePlate": {
+      "licensePlate": "abc123"
+    },
+    "sellerId": {
+      "customerId": "550e8400-e29b-41d4-a716-446655440002"
+    }
+  },
+  "scheduledTime": "2025-07-15T16:04:00"
+}
+
+### Recognize a late truck (fail)
+POST http://localhost:8091/landside/start-appointment
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "arrivedTruck": {
+    "licensePlate": {
+      "licensePlate": "abc123"
+    },
+    "sellerId": {
+      "customerId": "550e8400-e29b-41d4-a716-446655440002"
+    }
+  },
+  "scheduledTime": "2025-07-15T18:04:00"
 }
