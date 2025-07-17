@@ -60,3 +60,19 @@ Authorization: Bearer {{accessToken}}
   },
   "scheduledTime": "2025-07-15T18:04:00"
 }
+
+### Weigh an incoming truck
+POST http://localhost:8091/landside/weight-truck/before
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "licensePlate": {
+    "licensePlate": "abc123"
+  },
+  "rawMaterial": "slag",
+  "sellerId": {
+    "customerId": "550e8400-e29b-41d4-a716-446655440002"
+  }
+}
+
