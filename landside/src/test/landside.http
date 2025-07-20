@@ -21,7 +21,7 @@ Authorization: Bearer {{accessToken}}
   "rawMaterial": {
     "name": "slag"
   },
-  "dateTime": "2025-07-15T16:04:00",
+  "dateTime": "2025-07-20T13:12:00",
   "sellerId": {
     "customerId": "550e8400-e29b-41d4-a716-446655440002"
   }
@@ -41,7 +41,7 @@ Authorization: Bearer {{accessToken}}
       "customerId": "550e8400-e29b-41d4-a716-446655440002"
     }
   },
-  "scheduledTime": "2025-07-15T16:04:00"
+  "scheduledTime": "2025-07-20T13:12:00"
 }
 
 ### Recognize a late truck (fail)
@@ -58,7 +58,7 @@ Authorization: Bearer {{accessToken}}
       "customerId": "550e8400-e29b-41d4-a716-446655440002"
     }
   },
-  "scheduledTime": "2025-07-15T18:04:00"
+  "scheduledTime": "2025-07-20T20:10:00"
 }
 
 ### Weigh an incoming truck
@@ -75,4 +75,34 @@ Authorization: Bearer {{accessToken}}
     "customerId": "550e8400-e29b-41d4-a716-446655440002"
   }
 }
+
+### Assign a warehouse
+POST http://localhost:8091/landside/assign-warehouse
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "licensePlate": {
+    "licensePlate": "abc123"
+  },
+  "sellerId": {
+    "customerId": "550e8400-e29b-41d4-a716-446655440002"
+  },
+  "rawMaterial": "slag"
+}
+
+### Dump payload
+POST http://localhost:8091/landside/dump-payload
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "rawMaterial": "slag",
+  "licensePlate": {
+    "licensePlate": "abc123"
+  },
+  "warehouseNumber": 1,
+  "dockNumber": 1
+}
+
 
