@@ -20,20 +20,23 @@ public class CountTrucksController {
 //    @PreAuthorize("hasAuthority('admin')")
     public ResponseEntity<String> countTrucksOnSite() {
         int count = countTrucksUseCase.getTrucksOnSite();
-        return ResponseEntity.ok("There are " + count + "trucks on site");
+        String label = count == 1 ? "truck" : "trucks";
+        return ResponseEntity.ok("There " + (count == 1 ? "is" : "are") + " " + count + " " + label + " on site.");
     }
 
     @GetMapping("/at-warehouse")
 //    @PreAuthorize("hasAuthority('admin')")
     public ResponseEntity<String> countTrucksAtWarehouse() {
         int count = countTrucksUseCase.getTrucksAtWarehouse();
-        return ResponseEntity.ok("There are " + count + "trucks at the warehouse");
+        String label = count == 1 ? "truck" : "trucks";
+        return ResponseEntity.ok("There " + (count == 1 ? "is" : "are") + " " + count + " " + label + " at the warehouse.");
     }
 
     @GetMapping("/at-weight-bridge")
 //    @PreAuthorize("hasAuthority('admin')")
     public ResponseEntity<String> countTrucksAtWeightBridge() {
         int count = countTrucksUseCase.getTrucksAtWeightBridge();
-        return ResponseEntity.ok("There are " + count + "trucks at the weight bridge");
+        String label = count == 1 ? "truck" : "trucks";
+        return ResponseEntity.ok("There " + (count == 1 ? "is" : "are") + " " + count + " " + label + " at the weight bridge.");
     }
 }
