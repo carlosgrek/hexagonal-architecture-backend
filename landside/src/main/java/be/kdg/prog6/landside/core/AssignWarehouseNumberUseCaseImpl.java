@@ -27,6 +27,6 @@ public class AssignWarehouseNumberUseCaseImpl implements AssignWarehouseNumberUs
     public void assignWarehouseNumber(AssignWarehouseNumberCommand command) {
         Warehouse assignedWarehouse = loadWarehousePort.loadWarehouseByCustomerAndMaterial(command.customerId(), command.rawMaterial());
         Optional<Truck> truck = loadTruckPort.getTruckByLicensePlate(command.licensePlate());
-        LOGGER.info("Truck: {}  assigned to {}", truck.get().getLicensePlate().licensePlate(), assignedWarehouse.getWarehouseNumber());
+        LOGGER.info("Truck: {}  assigned to warehouse {}", truck.get().getLicensePlate().licensePlate(), assignedWarehouse.getWarehouseNumber());
     }
 }

@@ -21,7 +21,7 @@ Authorization: Bearer {{accessToken}}
   "rawMaterial": {
     "name": "slag"
   },
-  "dateTime": "2025-07-20T13:12:00",
+  "dateTime": "2025-07-23T11:30:00",
   "sellerId": {
     "customerId": "550e8400-e29b-41d4-a716-446655440002"
   }
@@ -41,7 +41,7 @@ Authorization: Bearer {{accessToken}}
       "customerId": "550e8400-e29b-41d4-a716-446655440002"
     }
   },
-  "scheduledTime": "2025-07-20T13:12:00"
+  "scheduledTime": "2025-07-23T11:30:00"
 }
 
 ### Recognize a late truck (fail)
@@ -105,4 +105,18 @@ Authorization: Bearer {{accessToken}}
   "dockNumber": 1
 }
 
+### Try weigh an outgoing truck
+POST http://localhost:8091/landside/weight-truck/after
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "licensePlate": {
+    "licensePlate": "abc123"
+  },
+  "rawMaterial": "slag",
+  "sellerId": {
+    "customerId": "550e8400-e29b-41d4-a716-446655440002"
+  }
+}
 

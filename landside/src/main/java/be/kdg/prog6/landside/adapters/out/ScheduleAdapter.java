@@ -25,12 +25,12 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 @Component
-public class ScheduleleAdapter implements LoadSchedulePort, UpdateSchedulePort{
-    private final Logger logger = LoggerFactory.getLogger(ScheduleleAdapter.class);
+public class ScheduleAdapter implements LoadSchedulePort, UpdateSchedulePort{
+    private final Logger logger = LoggerFactory.getLogger(ScheduleAdapter.class);
     private final ScheduleJpaRepository scheduleJpaRepository;
     private final RawMaterialJpaRepository rawMaterialJpaRepository;
 
-    public ScheduleleAdapter(ScheduleJpaRepository scheduleJpaRepository, RawMaterialJpaRepository rawMaterialJpaRepository) {
+    public ScheduleAdapter(ScheduleJpaRepository scheduleJpaRepository, RawMaterialJpaRepository rawMaterialJpaRepository) {
         this.scheduleJpaRepository = scheduleJpaRepository;
         this.rawMaterialJpaRepository = rawMaterialJpaRepository;
     }
