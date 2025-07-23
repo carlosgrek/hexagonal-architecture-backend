@@ -5,6 +5,7 @@ import be.kdg.prog6.landside.port.in.WeightTruckUseCase;
 import be.kdg.prog6.landside.port.in.command.CreateWBTCommand;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,6 +32,17 @@ public class WeightTheTruckController {
                     LocalDateTime.now()
             );
             weightTruckUseCase.weightTruckBeforeDumpingMaterial(command);
+            return ResponseEntity.ok("Truck weighted successfully");
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Error: " + e.getMessage());
+        }
+    }
+
+    @PostMapping("/after")
+//    @PreAuthorize("hasAuthority('user')")
+    public ResponseEntity<String> weightTheTruckAfterDumpingMaterial(@RequestBody TruckWeightDTO truckWeightDTO) {
+        try {
+            weightTruckUseCase.weightTruckAfterDumpingMaterial(truckWeightDTO.getLicensePlate(), truckWeightDTO.getRawMaterial(), truckWeightDTO.getCustomerId());
             return ResponseEntity.ok("Truck weighted successfully");
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Error: " + e.getMessage());

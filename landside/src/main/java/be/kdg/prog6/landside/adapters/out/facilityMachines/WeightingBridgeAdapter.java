@@ -15,4 +15,10 @@ public class WeightingBridgeAdapter implements WeightingBridgePort {
         double startingWeight = 0.25 + (25 - 0.25) * random.nextDouble();
         return Math.round(startingWeight * 100.0) / 100.0;
     }
+
+    @Override
+    public double getRandomEndingWeight(double startingWeight) {
+        double endingWeight = 0.25 + (startingWeight - 0.25) * random.nextDouble();
+        return Math.round(endingWeight * 100.0) / 100.0;
+    }
 }
