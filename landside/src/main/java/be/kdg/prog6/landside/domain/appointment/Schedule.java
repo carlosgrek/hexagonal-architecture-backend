@@ -33,9 +33,8 @@ public class Schedule {
     }
 
     public void registerTruckAppointment(LocalDateTime time, LicensePlate licensePlate, CustomerId sellerId, RawMaterial rawMaterial) {
-        LocalDateTime scheduledTime = time;
-        LocalTime hourSlot = scheduledTime.toLocalTime().truncatedTo(ChronoUnit.HOURS);
-        LocalDate appointmentDate = scheduledTime.toLocalDate();
+        LocalTime hourSlot = time.toLocalTime().truncatedTo(ChronoUnit.HOURS);
+        LocalDate appointmentDate = time.toLocalDate();
 
         if (hasMaximumTrucksPerHour(appointmentDate, hourSlot)) {
             throw new TimeSlotFullyBookedException("Maximum appointments reached for this hour.");
@@ -46,13 +45,13 @@ public class Schedule {
         boolean truckAlreadyScheduled = appointments.stream()
                 .anyMatch(appointment ->
                         appointment.getTruck().getLicensePlate().equals(truck.getLicensePlate()) &&
-                                appointment.getScheduledTime().equals(scheduledTime));
+                                appointment.getScheduledTime().equals(time));
 
         if (truckAlreadyScheduled) {
             throw new IllegalStateException("The truck is already scheduled for this time.");
         }
 
-        Appointment appointment = new Appointment(new AppointmentId(UUID.randomUUID()), truck, rawMaterial, scheduledTime, false);
+        Appointment appointment = new Appointment(new AppointmentId(UUID.randomUUID()), truck, rawMaterial, time, false);
 
         appointments.add(appointment);
         incrementAppointmentCount(appointmentDate, hourSlot);
