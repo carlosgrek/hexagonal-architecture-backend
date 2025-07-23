@@ -5,17 +5,17 @@ VALUES ('gypsum'),
        ('petcoke'),
        ('slag');
 
-# INSERT
-#     IGNORE INTO truck (truck_license_plate, seller_id, status)
-# VALUES
-#     ('abc125',  '650e8400-e29b-41d4-a716-446655440002', 'warehouse_dock'),
-#     ('abc126', 'db722d55-8237-464c-b5f8-337857f09512', 'warehouse_dock'),
-#     ('abc127', 'db722d55-8237-464c-b5f8-337857f09512', 'weight_bridge'),
-#     ('abc128', 'db722d55-8237-464c-b5f8-337857f09512', 'warehouse_dock'),
-#     ('abc129', 'db722d55-8237-464c-b5f8-337857f09512', 'warehouse_dock'),
-#     ('abc130', 'db722d55-8237-464c-b5f8-337857f09512', 'weight_bridge'),
-#     ('abc131', 'db722d55-8237-464c-b5f8-337857f09512', 'exited'),
-#     ('abc132', '283f5e30-9848-4665-b0ad-2f174a780c060', 'weight_bridge');
+INSERT
+    IGNORE INTO truck (truck_license_plate, seller_id, status)
+VALUES
+    ('abc123',  '550e8400-e29b-41d4-a716-446655440002', 'warehouse_dock'),
+    ('abc126', 'db722d55-8237-464c-b5f8-337857f09512', 'warehouse_dock'),
+    ('abc127', 'db722d55-8237-464c-b5f8-337857f09512', 'weight_bridge'),
+    ('abc128', 'db722d55-8237-464c-b5f8-337857f09512', 'warehouse_dock'),
+    ('abc129', 'db722d55-8237-464c-b5f8-337857f09512', 'warehouse_dock'),
+    ('abc130', 'db722d55-8237-464c-b5f8-337857f09512', 'weight_bridge'),
+    ('abc131', 'db722d55-8237-464c-b5f8-337857f09512', 'exited'),
+    ('abc132', '283f5e30-9848-4665-b0ad-2f174a780c060', 'weight_bridge');
 
 
 INSERT IGNORE INTO warehouse (warehouse_number, current_capacity, max_capacity, seller_id, raw_material)
