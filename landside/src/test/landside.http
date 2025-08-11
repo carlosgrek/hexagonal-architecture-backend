@@ -21,7 +21,7 @@ Authorization: Bearer {{accessToken}}
   "rawMaterial": {
     "name": "slag"
   },
-  "dateTime": "2025-07-23T11:30:00",
+  "dateTime": "2025-07-30T14:25:00",
   "sellerId": {
     "customerId": "550e8400-e29b-41d4-a716-446655440002"
   }
@@ -41,7 +41,7 @@ Authorization: Bearer {{accessToken}}
       "customerId": "550e8400-e29b-41d4-a716-446655440002"
     }
   },
-  "scheduledTime": "2025-07-23T11:30:00"
+  "scheduledTime": "2025-07-30T14:25:00"
 }
 
 ### Recognize a late truck (fail)
@@ -120,3 +120,17 @@ Authorization: Bearer {{accessToken}}
   }
 }
 
+### Counting trucks on site (will be admin only)
+GET http://localhost:8091/landside/count-trucks/on-site
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+### Counting trucks at warehouse (will be admin only)
+GET http://localhost:8091/landside/count-trucks/at-warehouse
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+### Counting trucks at weight bridge (will be admin only)
+GET http://localhost:8091/landside/count-trucks/at-weight-bridge
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
