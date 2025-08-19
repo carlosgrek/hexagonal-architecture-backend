@@ -46,14 +46,14 @@ public class RabbitMQLandsideConfig {
                 .with("warehouse.#.dock.#.materials.dumped");
     }
 
-    @Bean
+    @Bean(name = "landsideRabbitTemplate")
     RabbitTemplate rabbitTemplate(final ConnectionFactory connectionFactory) {
         final var rabbitTemplate = new RabbitTemplate(connectionFactory);
         rabbitTemplate.setMessageConverter(producerJackson2MessageConverter());
         return rabbitTemplate;
     }
 
-    @Bean
+    @Bean(name = "landsideProducerJackson2MessageConverter")
     Jackson2JsonMessageConverter producerJackson2MessageConverter() {
         return new Jackson2JsonMessageConverter();
     }

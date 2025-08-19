@@ -1,4 +1,4 @@
-INSERT IGNORE INTO raw_material (raw_material_name)
+INSERT IGNORE INTO landside.raw_material (raw_material_name)
 VALUES ('gypsum'),
        ('cement'),
        ('iron ore'),
@@ -6,7 +6,7 @@ VALUES ('gypsum'),
        ('slag');
 
 INSERT
-    IGNORE INTO truck (truck_license_plate, seller_id, status)
+    IGNORE INTO landside.truck (truck_license_plate, seller_id, status)
 VALUES
     ('abc123',  '550e8400-e29b-41d4-a716-446655440002', 'warehouse_dock'),
     ('abc126', 'db722d55-8237-464c-b5f8-337857f09512', 'warehouse_dock'),
@@ -18,7 +18,7 @@ VALUES
     ('abc132', '283f5e30-9848-4665-b0ad-2f174a780c060', 'weight_bridge');
 
 
-INSERT IGNORE INTO warehouse (warehouse_number, current_capacity, max_capacity, seller_id, raw_material)
+INSERT IGNORE INTO landside.warehouse (warehouse_number, current_capacity, max_capacity, seller_id, raw_material)
 VALUES
     (1, 250000, 500000, '550e8400-e29b-41d4-a716-446655440002', 'slag'),
     (2, 400000, 500000, '550e8400-e29b-41d4-a716-446655440002', 'petcoke'),

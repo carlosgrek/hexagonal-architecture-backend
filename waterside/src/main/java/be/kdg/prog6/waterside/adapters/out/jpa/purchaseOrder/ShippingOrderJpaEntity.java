@@ -10,7 +10,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
-@Table(name = "shipping_order")
+@Table(catalog = "waterside", name = "shipping_order")
 public class ShippingOrderJpaEntity {
     @Id
     @JdbcTypeCode(SqlTypes.VARCHAR)

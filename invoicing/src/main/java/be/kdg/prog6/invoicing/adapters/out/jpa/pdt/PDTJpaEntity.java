@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
-@Table(name = "PDT")
+@Table(catalog = "invoicing", name = "PDT")
 public class PDTJpaEntity {
     @Id
     @Column(name = "pdt_id", columnDefinition = "varchar(36)", unique = true)

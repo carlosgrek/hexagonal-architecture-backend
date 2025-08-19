@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Table(name = "purchase_order")
+@Table(catalog = "waterside", name = "purchase_order")
 public class PurchaseOrderJpaEntity {
     @Id
     @Column(name = "purchase_order_number", columnDefinition = "varchar(36)", unique = true)

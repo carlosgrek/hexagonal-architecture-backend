@@ -9,8 +9,8 @@ import org.hibernate.type.SqlTypes;
 
 import java.util.UUID;
 
-@Entity
-@Table(name = "warehouse")
+@Entity(name = "LandsideWarehouse")
+@Table(catalog = "landside", name = "warehouse")
 public class WarehouseJpaEntity {
     @Id
     @Column(name = "warehouse_number")

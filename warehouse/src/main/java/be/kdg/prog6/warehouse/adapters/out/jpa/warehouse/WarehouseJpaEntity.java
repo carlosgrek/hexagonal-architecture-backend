@@ -8,8 +8,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
-@Entity
-@Table(name = "warehouse")
+@Entity(name = "WarehouseWarehouse")
+@Table(catalog = "warehouse", name = "warehouse")
 public class WarehouseJpaEntity {
     @Id
     @Column(name = "warehouse_number")

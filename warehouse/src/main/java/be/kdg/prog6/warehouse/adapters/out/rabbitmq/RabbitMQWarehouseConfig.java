@@ -33,14 +33,14 @@ public class RabbitMQWarehouseConfig {
                 .with("warehouse.#.activity.created");
     }
 
-    @Bean
+    @Bean(name = "warehouseRabbitTemplate")
     RabbitTemplate rabbitTemplate(final ConnectionFactory connectionFactory) {
         final var rabbitTemplate = new RabbitTemplate(connectionFactory);
         rabbitTemplate.setMessageConverter(producerJackson2MessageConverter());
         return rabbitTemplate;
     }
 
-    @Bean
+    @Bean(name = "warehouseProducerJackson2MessageConverter")
     Jackson2JsonMessageConverter producerJackson2MessageConverter() {
         return new Jackson2JsonMessageConverter();
     }

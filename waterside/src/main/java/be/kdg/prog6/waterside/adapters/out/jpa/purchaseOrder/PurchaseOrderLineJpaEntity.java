@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 @Entity
-@Table(name = "purchase_order_line")
+@Table(catalog = "waterside", name = "purchase_order_line")
 public class PurchaseOrderLineJpaEntity {
     @Id
     @JdbcTypeCode(SqlTypes.VARCHAR)

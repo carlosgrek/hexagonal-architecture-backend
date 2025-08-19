@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Entity
-@Table(name = "warehouse_activities")
+@Table(catalog = "warehouse", name = "warehouse_activities")
 public class WarehouseActivityJpaEntity {
 
     @EmbeddedId

@@ -10,7 +10,7 @@ import org.hibernate.type.SqlTypes;
 import java.time.LocalDate;
 import java.util.UUID;
 
-@Table(name = "inspection_operation")
+@Table(catalog = "waterside", name = "inspection_operation")
 @Entity
 public class InspectionOperationJpaEntity {
     @Id

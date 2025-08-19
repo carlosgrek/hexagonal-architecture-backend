@@ -15,7 +15,7 @@ spring:
       show-sql: true
     defer-datasource-initialization: true
   datasource:
-    url: "jdbc:mysql://localhost:13306/"
+    url: "jdbc:mysql://localhost:13306"
     username: app_user
     password: password
     driver-class-name: com.mysql.cj.jdbc.Driver

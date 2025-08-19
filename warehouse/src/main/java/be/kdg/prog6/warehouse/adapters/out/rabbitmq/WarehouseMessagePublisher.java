@@ -7,6 +7,7 @@ import be.kdg.prog6.warehouse.port.out.UpdateWarehousePort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -15,7 +16,7 @@ public class WarehouseMessagePublisher implements UpdateWarehousePort {
     public static final String EXCHANGE_NAME = "warehouse_events";
     private final RabbitTemplate rabbitTemplate;
 
-    public WarehouseMessagePublisher(RabbitTemplate rabbitTemplate) {
+    public WarehouseMessagePublisher(@Qualifier("warehouseRabbitTemplate") RabbitTemplate rabbitTemplate) {
         this.rabbitTemplate = rabbitTemplate;
     }
 

@@ -5,6 +5,8 @@ plugins {
 
 dependencies {
     implementation project(":common")
+    implementation project(':invoicing')
+    implementation project(':waterside')
     implementation project(':landside')
     implementation project(':warehouse')
 
