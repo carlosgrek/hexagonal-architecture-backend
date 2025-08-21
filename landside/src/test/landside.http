@@ -2,7 +2,7 @@
 POST http://localhost:8180/realms/minerals/protocol/openid-connect/token
 Content-Type: application/x-www-form-urlencoded
 
-client_id=backend&client_secret=kAc1A0VIsOv2WXgldyBmSy4nSWRuXELN&username=carlos&password=password&grant_type=password&scope=openid
+client_id=backend&client_secret=kAc1A0VIsOv2WXgldyBmSy4nSWRuXELN&username=carlos&password=carlos&grant_type=password&scope=openid
 
 > {%
     client.global.set("accessToken", response.body.access_token);
@@ -10,7 +10,7 @@ client_id=backend&client_secret=kAc1A0VIsOv2WXgldyBmSy4nSWRuXELN&username=carlos
 
 
 ### Create a new appointment
-POST http://localhost:8091/landside/appointments
+POST http://localhost:8090/api/appointments
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
@@ -21,14 +21,14 @@ Authorization: Bearer {{accessToken}}
   "rawMaterial": {
     "name": "slag"
   },
-  "dateTime": "2025-07-30T14:25:00",
+  "dateTime": "2025-08-21T14:10:00",
   "sellerId": {
     "customerId": "550e8400-e29b-41d4-a716-446655440002"
   }
 }
 
 ### Recognize the truck (success)
-POST http://localhost:8091/landside/start-appointment
+POST http://localhost:8090/landside/start-appointment
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
@@ -41,11 +41,11 @@ Authorization: Bearer {{accessToken}}
       "customerId": "550e8400-e29b-41d4-a716-446655440002"
     }
   },
-  "scheduledTime": "2025-07-30T14:25:00"
+  "scheduledTime": "2025-08-19T14:10:00"
 }
 
 ### Recognize a late truck (fail)
-POST http://localhost:8091/landside/start-appointment
+POST http://localhost:8090/landside/start-appointment
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
@@ -58,11 +58,11 @@ Authorization: Bearer {{accessToken}}
       "customerId": "550e8400-e29b-41d4-a716-446655440002"
     }
   },
-  "scheduledTime": "2025-07-20T20:10:00"
+  "scheduledTime": "2025-08-19T13:00:00"
 }
 
 ### Weigh an incoming truck
-POST http://localhost:8091/landside/weight-truck/before
+POST http://localhost:8090/api/weight-truck/before
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
@@ -77,7 +77,7 @@ Authorization: Bearer {{accessToken}}
 }
 
 ### Assign a warehouse
-POST http://localhost:8091/landside/assign-warehouse
+POST http://localhost:8090/api/assign-warehouse
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
@@ -92,7 +92,7 @@ Authorization: Bearer {{accessToken}}
 }
 
 ### Dump payload
-POST http://localhost:8091/landside/dump-payload
+POST http://localhost:8090/api/dump-payload
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
@@ -106,7 +106,7 @@ Authorization: Bearer {{accessToken}}
 }
 
 ### Try weigh an outgoing truck
-POST http://localhost:8091/landside/weight-truck/after
+POST http://localhost:8090/api/weight-truck/after
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
@@ -121,16 +121,41 @@ Authorization: Bearer {{accessToken}}
 }
 
 ### Counting trucks on site (will be admin only)
-GET http://localhost:8091/landside/count-trucks/on-site
+GET http://localhost:8090/api/count-trucks/on-site
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
 ### Counting trucks at warehouse (will be admin only)
-GET http://localhost:8091/landside/count-trucks/at-warehouse
+GET http://localhost:8090/api/count-trucks/at-warehouse
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
 ### Counting trucks at weight bridge (will be admin only)
-GET http://localhost:8091/landside/count-trucks/at-weight-bridge
+GET http://localhost:8090/api/count-trucks/at-weight-bridge
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+### Get all warehouses
+GET http://localhost:8090/api/warehouses
+Accept: application/json
+Authorization: Bearer {{accessToken}}
+
+### Get warehouse by ID
+GET http://localhost:8090/api/warehouses/1
+Accept: application/json
+Authorization: Bearer {{accessToken}}
+
+### Get all appointments
+GET http://localhost:8090/api/appointments
+Accept: application/json
+Authorization: Bearer {{accessToken}}
+
+### Get appointment by ID
+GET http://localhost:8090/api/appointments/850e8400-e29b-41d4-a716-446655440001
+Accept: application/json
+Authorization: Bearer {{accessToken}}
+
+### Get all trucks
+GET http://localhost:8090/api/trucks
+Accept: application/json
 Authorization: Bearer {{accessToken}}
