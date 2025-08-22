@@ -7,5 +7,5 @@ import java.time.LocalDate;
 import java.util.List;
 
 public record IssuePurchaseOrderCommand(LocalDate purchaseDate, CustomerId buyerId,
-                                        List<PurchaseOrderLine> purchaseOrderLines) {
+                                        List<PurchaseOrderLine> purchaseOrderLines, boolean fulfilled) {
 }

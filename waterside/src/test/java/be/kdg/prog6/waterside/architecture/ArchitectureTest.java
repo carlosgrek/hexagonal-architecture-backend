@@ -1,4 +1,4 @@
-package be.kdg.prog6.waterside.arhitecture;
+package be.kdg.prog6.waterside.architecture;
 
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;

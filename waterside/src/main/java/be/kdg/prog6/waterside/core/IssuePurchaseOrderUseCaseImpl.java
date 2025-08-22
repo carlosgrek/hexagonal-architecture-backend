@@ -26,7 +26,8 @@ public class IssuePurchaseOrderUseCaseImpl implements IssuePurchaseOrderUseCase 
                 new OrderNumber(UUID.randomUUID()),
                 command.purchaseDate(),
                 command.buyerId(),
-                command.purchaseOrderLines());
+                command.purchaseOrderLines(),
+                command.fulfilled());
 
         savePurchaseOrderPort.savePO(purchaseOrder);
         logger.info("Purchase order with number {} has been saved", purchaseOrder.purchaseOrderNumber().orderId());

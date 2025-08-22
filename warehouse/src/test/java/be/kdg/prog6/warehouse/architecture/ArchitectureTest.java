@@ -1,4 +1,4 @@
-package be.kdg.prog6.invoicing.arhitecture;
+package be.kdg.prog6.warehouse.architecture;
 
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
@@ -13,12 +13,12 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
 
-@AnalyzeClasses(packages = "be.kdg.prog6.invoicing", importOptions = ImportOption.DoNotIncludeTests.class)
+@AnalyzeClasses(packages = "be.kdg.prog6.warehouse", importOptions = ImportOption.DoNotIncludeTests.class)
 class ArchitectureTest {
-    private static final String DOMAIN_LAYER = "be.kdg.prog6.invoicing.domain..";
-    private static final String ADAPTER_LAYER = "be.kdg.prog6.invoicing.adapters..";
-    private static final String CORE_LAYER = "be.kdg.prog6.invoicing.core..";
-    private static final String PORT_LAYER = "be.kdg.prog6.invoicing.port..";
+    private static final String DOMAIN_LAYER = "be.kdg.prog6.warehouse.domain..";
+    private static final String ADAPTER_LAYER = "be.kdg.prog6.warehouse.adapters..";
+    private static final String CORE_LAYER = "be.kdg.prog6.warehouse.core..";
+    private static final String PORT_LAYER = "be.kdg.prog6.warehouse.port..";
 
     @ArchTest
     static final ArchRule domainShouldNotDependOnAnyOtherLayerRule =
@@ -52,12 +52,12 @@ class ArchitectureTest {
     @Test
     void givenApplicationClasses_thenNoLayerViolationsShouldExist() {
         JavaClasses jc = new ClassFileImporter()
-                .importPackages("be.kdg.prog6.invoicing");
+                .importPackages("be.kdg.prog6.warehouse");
 
         final Architectures.LayeredArchitecture arch = layeredArchitecture().consideringOnlyDependenciesInLayers()
-                .layer("DRIVING_ADAPTERS").definedBy("be.kdg.prog6.invoicing.adapters.in..")
-                .layer("DRIVING_PORTS").definedBy("be.kdg.prog6.invoicing.port.in..")
-                .layer("CORE").definedBy("be.kdg.prog6.invoicing.core..")
+                .layer("DRIVING_ADAPTERS").definedBy("be.kdg.prog6.warehouse.adapters.in..")
+                .layer("DRIVING_PORTS").definedBy("be.kdg.prog6.warehouse.port.in..")
+                .layer("CORE").definedBy("be.kdg.prog6.warehouse.core..")
                 .whereLayer("DRIVING_ADAPTERS").mayNotBeAccessedByAnyLayer()
                 .whereLayer("DRIVING_PORTS").mayOnlyBeAccessedByLayers("DRIVING_ADAPTERS", "CORE");
 
@@ -72,7 +72,7 @@ class ArchitectureTest {
                             "java..",
                             "java.time..",
                             "java.util..",
-                            "be.kdg.prog6.invoicing.domain..",
+                            "be.kdg.prog6.warehouse.domain..",
                             "be.kdg.prog6.common..",
                             "org.slf4j.."
                     )

@@ -12,15 +12,17 @@ public class PurchaseOrderDetailsDTO {
     private LocalDate purchaseDate;
     private CustomerId buyerId;
     private List<PurchaseOrderLine> orderLines;
+    private boolean fulfilled;
 
-    public PurchaseOrderDetailsDTO(OrderNumber purchaseOrderNumber,  LocalDate purchaseDate, CustomerId buyerId, List<PurchaseOrderLine> orderLines) {
+    public PurchaseOrderDetailsDTO(OrderNumber purchaseOrderNumber, LocalDate purchaseDate, CustomerId buyerId, List<PurchaseOrderLine> orderLines, boolean fulfilled) {
         this.purchaseOrderNumber = purchaseOrderNumber;
         this.purchaseDate = purchaseDate;
         this.buyerId = buyerId;
         this.orderLines = orderLines;
+        this.fulfilled = fulfilled;
     }
 
-    public PurchaseOrderDetailsDTO(){
+    public PurchaseOrderDetailsDTO() {
     }
 
     public LocalDate getPurchaseDate() {
@@ -53,5 +55,13 @@ public class PurchaseOrderDetailsDTO {
 
     public void setPurchaseOrderNumber(OrderNumber purchaseOrderNumber) {
         this.purchaseOrderNumber = purchaseOrderNumber;
+    }
+
+    public boolean isFulfilled() {
+        return fulfilled;
+    }
+
+    public void setFulfilled(boolean fulfilled) {
+        this.fulfilled = fulfilled;
     }
 }

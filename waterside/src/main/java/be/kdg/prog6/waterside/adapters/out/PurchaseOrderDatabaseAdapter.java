@@ -85,7 +85,9 @@ public class PurchaseOrderDatabaseAdapter implements SavePurchaseOrderPort, Purc
                                 line.getAmountInTons(),
                                 line.getPricePerTon()
                         ))
-                        .toList());
+                        .toList(),
+                entity.isFulfilled()
+        );
     }
 
     @Override

@@ -11,7 +11,8 @@ public class PurchaseOrderMapper {
                 purchaseOrder.purchaseOrderNumber(),
                 purchaseOrder.purchaseDate(),
                 purchaseOrder.buyerId(),
-                purchaseOrder.orderLines()
+                purchaseOrder.orderLines(),
+                purchaseOrder.fulfilled()
         );
     }
 }
