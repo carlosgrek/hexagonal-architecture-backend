@@ -43,7 +43,8 @@ class IssuePurchaseOrderUseCaseImplIntegrationTest extends AbstractDatabaseTest 
                 List.of(
                         new PurchaseOrderLine(new RawMaterial("cement"), 10.5, BigDecimal.valueOf(95.00)),
                         new PurchaseOrderLine(new RawMaterial("slag"), 5.0, BigDecimal.valueOf(160.00))
-                )
+                ),
+                false
         );
 
         // act

@@ -21,7 +21,7 @@ public class InvoiceLandsideEventListener {
         this.issuePDTUseCase = issuePDTUseCase;
     }
 
-    @RabbitListener(queues = PAYLOAD_DUMPED_QUEUE)
+    @RabbitListener(queues = PAYLOAD_DUMPED_QUEUE, containerFactory = "rabbitListenerContainerFactory")
     public void createPDT(PayloadDumpedEvent payloadDumpedEvent) {
         CreatePDTCommand command = new CreatePDTCommand(
                 payloadDumpedEvent.getLicensePlate(),

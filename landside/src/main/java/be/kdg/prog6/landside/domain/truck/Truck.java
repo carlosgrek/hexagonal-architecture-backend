@@ -7,10 +7,13 @@ import org.slf4j.LoggerFactory;
 import java.util.Objects;
 
 public class Truck {
-    private final LicensePlate licensePlate;
+    private LicensePlate licensePlate;
     private CustomerId sellerId;
     private TruckStatus status;
     private static final Logger LOG = LoggerFactory.getLogger(Truck.class);
+
+    public Truck() {
+    }
 
     public Truck(LicensePlate licensePlate, CustomerId sellerId, TruckStatus status) {
         this.licensePlate = licensePlate;

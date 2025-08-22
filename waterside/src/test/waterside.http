@@ -1,0 +1,103 @@
+### Get access token from Keycloak
+POST http://localhost:8180/realms/minerals/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id=backend&client_secret=kAc1A0VIsOv2WXgldyBmSy4nSWRuXELN&username=carlos&password=carlos&grant_type=password&scope=openid
+
+> {%
+    client.global.set("accessToken", response.body.access_token);
+%}
+
+### Trying to save a purchase order
+POST http://localhost:8090/api/issue-purchase-order
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "purchaseDate": "2024-10-18",
+    "buyerId": {
+        "customerId": "550e8400-e29b-41d4-a716-446655440001"
+    },
+    "purchaseOrderLines": [
+        {
+            "rawMaterial": {
+                "name": "cement"
+            },
+            "quantity": 10.5,
+            "pricePerTon": 95.00
+        },
+        {
+            "rawMaterial": {
+                "name": "slag"
+            },
+            "quantity": 5.0,
+            "pricePerTon": 160.00
+        }
+    ]
+}
+
+
+### Trying to get fulfilled purchase orders
+GET http://localhost:8090/api/get-purchase-orders/fulfilled
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+### Trying to get pending purchase orders
+GET http://localhost:8090/api/get-purchase-orders/unfulfilled
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+### Input a shipping order
+POST http://localhost:8090/api/shipping-orders
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "purchaseOrderNumber": {
+        "orderId": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    "vesselNumber": {
+        "number": 1
+    },
+    "estimatedArrivalDate": "2025-08-22",
+    "estimatedDepartureDate": "2025-08-23"
+}
+
+### Get outstanding inspections
+GET http://localhost:8090/api/operations/inspection/outstanding
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+### PO matches with SO
+GET http://localhost:8090/api/shipping-orders/550e8400-e29b-41d4-a716-446655440000/match/550e8400-e29b-41d4-a716-446655440000
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+### PO does not match with SO
+GET http://localhost:8090/api/shipping-orders/550e8400-e29b-41d4-a716-446655440000/match/550e8400-e29b-41d4-a716-446655440001
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+### Update inspection status
+POST http://localhost:8090/api/operations/inspection/update
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "orderNumber": {
+        "orderId": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    "completed": false
+}
+
+### Update bunkering status
+POST http://localhost:8090/api/operations/bunkering/update
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "orderNumber": {
+        "orderId": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    "completed": true
+}

@@ -21,14 +21,14 @@ Authorization: Bearer {{accessToken}}
   "rawMaterial": {
     "name": "slag"
   },
-  "dateTime": "2025-08-21T14:10:00",
+  "dateTime": "2025-08-23T00:10:00",
   "sellerId": {
     "customerId": "550e8400-e29b-41d4-a716-446655440002"
   }
 }
 
 ### Recognize the truck (success)
-POST http://localhost:8090/landside/start-appointment
+POST http://localhost:8090/api/start-appointment
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
@@ -41,11 +41,11 @@ Authorization: Bearer {{accessToken}}
       "customerId": "550e8400-e29b-41d4-a716-446655440002"
     }
   },
-  "scheduledTime": "2025-08-19T14:10:00"
+  "scheduledTime": "2025-08-23T00:10:00"
 }
 
 ### Recognize a late truck (fail)
-POST http://localhost:8090/landside/start-appointment
+POST http://localhost:8090/api/start-appointment
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
@@ -120,17 +120,17 @@ Authorization: Bearer {{accessToken}}
   }
 }
 
-### Counting trucks on site (will be admin only)
+### Counting trucks on site
 GET http://localhost:8090/api/count-trucks/on-site
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
-### Counting trucks at warehouse (will be admin only)
+### Counting trucks at warehouse
 GET http://localhost:8090/api/count-trucks/at-warehouse
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
-### Counting trucks at weight bridge (will be admin only)
+### Counting trucks at weight bridge
 GET http://localhost:8090/api/count-trucks/at-weight-bridge
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
@@ -151,7 +151,7 @@ Accept: application/json
 Authorization: Bearer {{accessToken}}
 
 ### Get appointment by ID
-GET http://localhost:8090/api/appointments/850e8400-e29b-41d4-a716-446655440001
+GET http://localhost:8090/api/appointments/d437edf2-7fea-4266-8ca0-f1193b96dfb3
 Accept: application/json
 Authorization: Bearer {{accessToken}}
 

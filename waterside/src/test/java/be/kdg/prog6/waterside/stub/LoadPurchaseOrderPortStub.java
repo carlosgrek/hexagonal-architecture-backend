@@ -26,7 +26,8 @@ public class LoadPurchaseOrderPortStub implements LoadPurchaseOrderPort {
                     List.of(
                             new PurchaseOrderLine(new RawMaterial("slag"), 100, new BigDecimal("500")),
                             new PurchaseOrderLine(new RawMaterial("cement"), 50, new BigDecimal("300"))
-                    )
+                    ),
+                    false
             );
             return Optional.of(purchaseOrder);
         }

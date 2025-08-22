@@ -7,9 +7,11 @@ public class RawMaterial {
         this.name = name;
     }
 
-    public RawMaterial(){}
+    public RawMaterial() {}
 
     public String getName() {
         return name;
     }
+
+    public void setName(String name) {this.name = name;}
 }

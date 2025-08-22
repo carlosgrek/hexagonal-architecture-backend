@@ -8,6 +8,9 @@ public class StartAppointmentDTO {
     private Truck arrivedTruck;
     private LocalDateTime scheduledTime;
 
+    public StartAppointmentDTO() {
+    }
+
     public StartAppointmentDTO(Truck arrivedTruck, LocalDateTime scheduledTime) {
         this.arrivedTruck = arrivedTruck;
         this.scheduledTime = scheduledTime;
